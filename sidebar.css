@@ -43,26 +43,59 @@
   border-color: transparent !important;
 }
 
-/* 0.6 Working Loader — 3x3 Neural AI Compute Matrix after "Working 3m" */
+/* 0.6 Sci-Fi Working Loader — Quantum Gyroscope / Arc Reactor HUD + Holographic Telemetry FX */
+@keyframes codex-scifi-beam {
+  0% {
+    background-position: -140% 0;
+  }
+  100% {
+    background-position: 240% 0;
+  }
+}
+@keyframes codex-scifi-scan {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes codex-scifi-aura-dark {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12), inset 0 0 12px rgba(56, 189, 248, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.18), inset 0 0 18px rgba(167, 139, 250, 0.09);
+  }
+}
+@keyframes codex-scifi-aura-light {
+  0%, 100% {
+    box-shadow: 0 1px 2px rgba(2, 132, 199, 0.06), inset 0 0 10px rgba(56, 189, 248, 0.05);
+  }
+  50% {
+    box-shadow: 0 2px 10px rgba(2, 132, 199, 0.14), inset 0 0 14px rgba(99, 102, 241, 0.08);
+  }
+}
+
 [data-slot="sidebar"] [data-thread-item] .text-info-foreground svg.lucide-circle-dashed {
   display: none !important;
 }
 [data-slot="sidebar"] [data-thread-item] .text-info-foreground:has(> svg.lucide-circle-dashed)::after {
   content: "" !important;
   display: inline-block !important;
-  width: 14px !important;
-  height: 14px !important;
+  width: 16px !important;
+  height: 16px !important;
   margin-left: 3px !important;
   flex-shrink: 0 !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
   background-size: contain !important;
-  filter: drop-shadow(0 0 3px rgba(51, 156, 255, 0.42)) !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='1.2' y='1.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.16;1;0.58;0.24;0.16' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-1.20s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%23c2e6ff;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-1.20s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='7.2' y='1.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.16;1;0.58;0.24;0.16' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-1.05s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%23c2e6ff;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-1.05s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='13.2' y='1.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.16;1;0.58;0.24;0.16' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-0.90s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%23c2e6ff;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-0.90s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='13.2' y='7.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.16;1;0.58;0.24;0.16' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-0.75s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%23c2e6ff;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-0.75s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='13.2' y='13.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.16;1;0.58;0.24;0.16' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-0.60s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%23c2e6ff;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-0.60s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='7.2' y='13.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.16;1;0.58;0.24;0.16' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-0.45s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%23c2e6ff;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-0.45s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='1.2' y='13.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.16;1;0.58;0.24;0.16' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-0.30s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%23c2e6ff;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-0.30s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='1.2' y='7.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.16;1;0.58;0.24;0.16' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-0.15s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%23c2e6ff;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-0.15s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='7.2' y='7.2' width='3.6' height='3.6' rx='1.1' fill='%237cc4ff' opacity='0.5'%3E%3Canimate attributeName='opacity' values='0.28;0.95;0.28' keyTimes='0;0.5;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1' dur='1.6s' repeatCount='indefinite'/%3E%3C/rect%3E%3C/svg%3E") !important;
+  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.62)) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='p' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='55%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%23e0f2fe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='12' r='2.2' fill='none' stroke='%2338bdf8' stroke-width='1.1' opacity='0'%3E%3Canimate attributeName='r' values='2.2;10.6' dur='1.8s' calcMode='spline' keyTimes='0;1' keySplines='0.15 0.65 0.35 1' repeatCount='indefinite'/%3E%3Canimate attributeName='opacity' values='0.75;0' dur='1.8s' calcMode='spline' keyTimes='0;1' keySplines='0.15 0.65 0.35 1' repeatCount='indefinite'/%3E%3C/circle%3E%3Ccircle cx='12' cy='12' r='10.1' fill='none' stroke='%2338bdf8' stroke-width='1.15' stroke-dasharray='4.2 3.2 1.3 3.2' stroke-linecap='round' opacity='0.52'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='4.8s' repeatCount='indefinite'/%3E%3C/circle%3E%3Ccircle cx='12' cy='12' r='7.2' fill='none' stroke='url(%23p)' stroke-width='1.65' stroke-dasharray='13.5 9.1' stroke-linecap='round'%3E%3CanimateTransform attributeName='transform' type='rotate' from='360 12 12' to='0 12 12' dur='1.45s' repeatCount='indefinite'/%3E%3C/circle%3E%3Cg%3E%3Ccircle cx='12' cy='7.4' r='1.15' fill='%23f0f9ff'/%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='1.05s' repeatCount='indefinite'/%3E%3C/g%3E%3Cpath d='M12 9.2 L14.8 12 L12 14.8 L9.2 12 Z' fill='%23e0f2fe'%3E%3Canimate attributeName='opacity' values='0.45;1;0.45' dur='1.3s' calcMode='spline' keyTimes='0;0.5;1' keySplines='0.4 0 0.2 1;0.4 0 0.2 1' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E") !important;
 }
 :root:not(.dark) [data-slot="sidebar"] [data-thread-item] .text-info-foreground:has(> svg.lucide-circle-dashed)::after {
-  filter: drop-shadow(0 0 2px rgba(1, 105, 204, 0.22)) !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='1.2' y='1.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.14;0.95;0.52;0.2;0.14' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-1.20s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%230052b4;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-1.20s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='7.2' y='1.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.14;0.95;0.52;0.2;0.14' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-1.05s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%230052b4;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-1.05s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='13.2' y='1.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.14;0.95;0.52;0.2;0.14' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-0.90s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%230052b4;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-0.90s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='13.2' y='7.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.14;0.95;0.52;0.2;0.14' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-0.75s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%230052b4;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-0.75s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='13.2' y='13.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.14;0.95;0.52;0.2;0.14' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-0.60s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%230052b4;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-0.60s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='7.2' y='13.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.14;0.95;0.52;0.2;0.14' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-0.45s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%230052b4;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-0.45s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='1.2' y='13.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.14;0.95;0.52;0.2;0.14' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-0.30s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%230052b4;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-0.30s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='1.2' y='7.2' width='3.6' height='3.6' rx='1.1' fill='%23339cff' opacity='0.16'%3E%3Canimate attributeName='opacity' values='0.14;0.95;0.52;0.2;0.14' keyTimes='0;0.14;0.34;0.66;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.2s' begin='-0.15s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23339cff;%230052b4;%23339cff;%23339cff' keyTimes='0;0.14;0.45;1' dur='1.2s' begin='-0.15s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='7.2' y='7.2' width='3.6' height='3.6' rx='1.1' fill='%230169cc' opacity='0.5'%3E%3Canimate attributeName='opacity' values='0.22;0.88;0.22' keyTimes='0;0.5;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1' dur='1.6s' repeatCount='indefinite'/%3E%3C/rect%3E%3C/svg%3E") !important;
+  filter: drop-shadow(0 0 2.5px rgba(2, 132, 199, 0.28)) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='p' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='55%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='12' r='2.2' fill='none' stroke='%230284c7' stroke-width='1.1' opacity='0'%3E%3Canimate attributeName='r' values='2.2;10.6' dur='1.8s' calcMode='spline' keyTimes='0;1' keySplines='0.15 0.65 0.35 1' repeatCount='indefinite'/%3E%3Canimate attributeName='opacity' values='0.55;0' dur='1.8s' calcMode='spline' keyTimes='0;1' keySplines='0.15 0.65 0.35 1' repeatCount='indefinite'/%3E%3C/circle%3E%3Ccircle cx='12' cy='12' r='10.1' fill='none' stroke='%230284c7' stroke-width='1.15' stroke-dasharray='4.2 3.2 1.3 3.2' stroke-linecap='round' opacity='0.45'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='4.8s' repeatCount='indefinite'/%3E%3C/circle%3E%3Ccircle cx='12' cy='12' r='7.2' fill='none' stroke='url(%23p)' stroke-width='1.65' stroke-dasharray='13.5 9.1' stroke-linecap='round'%3E%3CanimateTransform attributeName='transform' type='rotate' from='360 12 12' to='0 12 12' dur='1.45s' repeatCount='indefinite'/%3E%3C/circle%3E%3Cg%3E%3Ccircle cx='12' cy='7.4' r='1.15' fill='%230369a1'/%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='1.05s' repeatCount='indefinite'/%3E%3C/g%3E%3Cpath d='M12 9.2 L14.8 12 L12 14.8 L9.2 12 Z' fill='%230284c7'%3E%3Canimate attributeName='opacity' values='0.45;1;0.45' dur='1.3s' calcMode='spline' keyTimes='0;0.5;1' keySplines='0.4 0 0.2 1;0.4 0 0.2 1' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E") !important;
 }
 
 /* 1. Sidebar list layout: eliminate 1px flex gap so sticky items mask cleanly */
@@ -302,24 +335,97 @@
    4. Codex-Faithful Row States (Working / Draft / Done / Selected)
    ========================================================================== */
 
-/* WORKING — Codex calm neutral look (quiet spinner, subtle crisp card) */
+/* WORKING — Sci-Fi Holographic Telemetry Card (plasma top beam + diagonal light scan + breathing quantum aura) */
 [data-slot="sidebar"] [data-sidebar-row][data-sidebar-parent="shelf:working"],
 [data-slot="sidebar"] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-info-foreground) {
-  background: #1a1a1a !important;
-  border-color: rgba(255, 255, 255, 0.10) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: color-mix(in oklab, #0ea5e9 7%, #16181d) !important;
+  border-color: rgba(56, 189, 248, 0.30) !important;
+  animation: codex-scifi-aura-dark 2.8s ease-in-out infinite !important;
   opacity: 1 !important;
 }
 :root:not(.dark) [data-slot="sidebar"] [data-sidebar-row][data-sidebar-parent="shelf:working"],
 :root:not(.dark) [data-slot="sidebar"] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-info-foreground) {
-  background: #ffffff !important;
-  border-color: rgba(13, 13, 13, 0.10) !important;
+  background: color-mix(in oklab, #0ea5e9 5%, #ffffff) !important;
+  border-color: rgba(2, 132, 199, 0.26) !important;
+  animation: codex-scifi-aura-light 2.8s ease-in-out infinite !important;
 }
+
+/* Top-edge holographic laser scanner beam */
+[data-slot="sidebar"] [data-testid="sidebar-row-card"][data-sidebar-parent="shelf:working"]::before,
+[data-slot="sidebar"] [data-testid="sidebar-row-card"]:has([class*="sidebar-status-slot"] .text-info-foreground)::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 0 auto 0 !important;
+  height: 1.5px !important;
+  z-index: 20 !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.25) 25%,
+    #38bdf8 46%,
+    #e0f2fe 50%,
+    #a78bfa 56%,
+    transparent 80%
+  ) !important;
+  background-size: 55% 100% !important;
+  background-repeat: no-repeat !important;
+  animation: codex-scifi-beam 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"][data-sidebar-parent="shelf:working"]::before,
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"]:has([class*="sidebar-status-slot"] .text-info-foreground)::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(2, 132, 199, 0.22) 25%,
+    #0284c7 46%,
+    #38bdf8 50%,
+    #6366f1 56%,
+    transparent 80%
+  ) !important;
+  background-size: 55% 100% !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Translucent holographic light curtain sweeping behind card text */
+[data-slot="sidebar"] [data-testid="sidebar-row-card"][data-sidebar-parent="shelf:working"]::after,
+[data-slot="sidebar"] [data-testid="sidebar-row-card"]:has([class*="sidebar-status-slot"] .text-info-foreground)::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    108deg,
+    transparent 24%,
+    rgba(56, 189, 248, 0.085) 45%,
+    rgba(167, 139, 250, 0.07) 52%,
+    transparent 74%
+  ) !important;
+  animation: codex-scifi-scan 3.4s linear infinite !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"][data-sidebar-parent="shelf:working"]::after,
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"]:has([class*="sidebar-status-slot"] .text-info-foreground)::after {
+  background: linear-gradient(
+    108deg,
+    transparent 24%,
+    rgba(2, 132, 199, 0.065) 45%,
+    rgba(99, 102, 241, 0.055) 52%,
+    transparent 74%
+  ) !important;
+}
+
+/* Luminous cyan-ice Working status label */
 [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-info-foreground {
-  color: rgba(255, 255, 255, 0.72) !important;
+  color: #7dd3fc !important;
   font-weight: 500 !important;
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.42) !important;
 }
 :root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-info-foreground {
-  color: rgba(26, 28, 31, 0.68) !important;
+  color: #0284c7 !important;
+  text-shadow: none !important;
 }
 
 /* DRAFT — Codex subtle dashed card */
@@ -399,11 +505,11 @@
 /* Selected + WORKING */
 [data-slot="sidebar"] [data-sidebar-row][aria-current="page"][data-sidebar-parent="shelf:working"],
 [data-slot="sidebar"] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] .text-info-foreground) {
-  background: #272727 !important;
-  border-color: rgba(255, 255, 255, 0.16) !important;
+  background: color-mix(in oklab, #0ea5e9 11%, #23262d) !important;
+  border-color: rgba(56, 189, 248, 0.46) !important;
 }
 :root:not(.dark) [data-slot="sidebar"] [data-sidebar-row][aria-current="page"][data-sidebar-parent="shelf:working"],
 :root:not(.dark) [data-slot="sidebar"] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] .text-info-foreground) {
-  background: #ebebeb !important;
-  border-color: rgba(13, 13, 13, 0.14) !important;
+  background: color-mix(in oklab, #0ea5e9 8%, #eaeff5) !important;
+  border-color: rgba(2, 132, 199, 0.40) !important;
 }
