@@ -125,14 +125,11 @@
   top: 11rem !important;
 }
 
-/* Crisp divider under the last sticky working item */
+/* Clean breathing room under the last sticky working item (no divider line) */
 [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-last-child(1 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
-  padding-bottom: 8px !important;
-  margin-bottom: 6px !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
-}
-:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-last-child(1 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
-  border-bottom-color: rgba(13, 13, 13, 0.14) !important;
+  padding-bottom: 6px !important;
+  margin-bottom: 4px !important;
+  border-bottom: none !important;
 }
 
 /* Pinned section right below Working (always visible when pinned threads exist) */
@@ -151,7 +148,7 @@
 [data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item])::before {
   content: "Pinned";
   flex-shrink: 0;
-  padding-inline: 8px 10px;
+  padding-inline: 8px 8px;
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.015em;
@@ -159,16 +156,6 @@
 }
 :root:not(.dark) [data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item])::before {
   color: rgba(26, 28, 31, 0.88);
-}
-[data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item])::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  margin-right: 6px;
-  background: rgba(255, 255, 255, 0.14);
-}
-:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item])::after {
-  background: rgba(13, 13, 13, 0.14);
 }
 [data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"] ~ li[data-thread-item]:has(~ li[data-testid="sidebar-pinned-divider"]):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)) {
   order: -34 !important;
@@ -188,8 +175,9 @@
 }
 [data-slot="sidebar"] li[data-testid="sidebar-draft-divider"] {
   order: -23 !important;
-  margin: 2px 6px 4px 6px !important;
-  background: var(--sidebar-border) !important;
+  height: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
 }
 
 /* Bold section label above Drafts */
@@ -198,7 +186,7 @@
   display: flex;
   align-items: center;
   height: 1.85rem;
-  margin-top: 6px;
+  margin-top: 8px;
   padding: 2px 8px 3px 8px;
   font-size: 12.5px;
   font-weight: 700;
@@ -222,7 +210,7 @@
 [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-testid="sidebar-active-placeholder"]:not(:has(> div)):has(+ li[data-thread-item])::before {
   content: "Threads";
   flex-shrink: 0;
-  padding-inline: 8px 10px;
+  padding-inline: 8px 8px;
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.015em;
@@ -230,16 +218,6 @@
 }
 :root:not(.dark) [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-testid="sidebar-active-placeholder"]:not(:has(> div)):has(+ li[data-thread-item])::before {
   color: rgba(26, 28, 31, 0.88);
-}
-[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-testid="sidebar-active-placeholder"]:not(:has(> div)):has(+ li[data-thread-item])::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  margin-right: 6px;
-  background: rgba(255, 255, 255, 0.14);
-}
-:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-testid="sidebar-active-placeholder"]:not(:has(> div)):has(+ li[data-thread-item])::after {
-  background: rgba(13, 13, 13, 0.14);
 }
 
 /* Snoozed & Settled sections cleanly ordered at bottom */
@@ -266,7 +244,7 @@
   order: 25 !important;
 }
 
-/* Bold, high-contrast section header typography & crisp divider lines for Working / Snoozed / Settled */
+/* Bold, high-contrast section header typography (clean, no divider lines) */
 [data-slot="sidebar"] li[data-testid="sidebar-working-header"] > button,
 [data-slot="sidebar"] li[data-testid="sidebar-snoozed-header"] > button,
 [data-slot="sidebar"] li[data-testid="sidebar-settled-header"] > button {
@@ -283,13 +261,8 @@
 [data-slot="sidebar"] li[data-testid="sidebar-working-header"] > button > span[aria-hidden="true"],
 [data-slot="sidebar"] li[data-testid="sidebar-snoozed-header"] > button > span[aria-hidden="true"],
 [data-slot="sidebar"] li[data-testid="sidebar-settled-header"] > button > span[aria-hidden="true"] {
-  visibility: visible !important;
-  background: rgba(255, 255, 255, 0.14) !important;
-}
-:root:not(.dark) [data-slot="sidebar"] li[data-testid="sidebar-working-header"] > button > span[aria-hidden="true"],
-:root:not(.dark) [data-slot="sidebar"] li[data-testid="sidebar-snoozed-header"] > button > span[aria-hidden="true"],
-:root:not(.dark) [data-slot="sidebar"] li[data-testid="sidebar-settled-header"] > button > span[aria-hidden="true"] {
-  background: rgba(13, 13, 13, 0.14) !important;
+  visibility: hidden !important;
+  background: transparent !important;
 }
 [data-slot="sidebar"] li[data-testid="sidebar-working-header"] > button > span.tabular-nums,
 [data-slot="sidebar"] li[data-testid="sidebar-snoozed-header"] > button > span.tabular-nums,
