@@ -125,11 +125,14 @@
   top: 11rem !important;
 }
 
-/* Quiet Codex hairline under the last sticky working item */
+/* Crisp divider under the last sticky working item */
 [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-last-child(1 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
-  padding-bottom: 7px !important;
-  margin-bottom: 4px !important;
-  border-bottom: 1px solid var(--sidebar-border) !important;
+  padding-bottom: 8px !important;
+  margin-bottom: 6px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-last-child(1 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
+  border-bottom-color: rgba(13, 13, 13, 0.14) !important;
 }
 
 /* Pinned section right below Working (always visible when pinned threads exist) */
@@ -137,25 +140,35 @@
   order: -35 !important;
 }
 [data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item]) {
-  height: 1.65rem !important;
-  margin: 2px 2px 2px 2px !important;
+  height: 1.85rem !important;
+  margin: 4px 2px 3px 2px !important;
   display: flex !important;
   align-items: center !important;
+}
+[data-slot="sidebar"] ul[role="presentation"]:has(> li[data-testid="sidebar-working-header"]) > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item]) {
+  margin-top: 8px !important;
 }
 [data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item])::before {
   content: "Pinned";
   flex-shrink: 0;
-  padding-inline: 8px 8px;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--sidebar-muted-foreground);
+  padding-inline: 8px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: rgba(255, 255, 255, 0.90);
+}
+:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item])::before {
+  color: rgba(26, 28, 31, 0.88);
 }
 [data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item])::after {
   content: "";
   flex: 1;
   height: 1px;
   margin-right: 6px;
-  background: color-mix(in oklab, var(--sidebar-border) 70%, transparent);
+  background: rgba(255, 255, 255, 0.14);
+}
+:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item])::after {
+  background: rgba(13, 13, 13, 0.14);
 }
 [data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"] ~ li[data-thread-item]:has(~ li[data-testid="sidebar-pinned-divider"]):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)) {
   order: -34 !important;
@@ -179,48 +192,60 @@
   background: var(--sidebar-border) !important;
 }
 
-/* Quiet Codex-style section label above Drafts */
+/* Bold section label above Drafts */
 [data-slot="sidebar"] ul[role="presentation"] > li:nth-child(1 of :has(> [data-testid="sidebar-draft-row"]), :has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])))::before {
   content: "Drafts";
   display: flex;
   align-items: center;
-  height: 1.5rem;
-  padding: 2px 8px 2px 8px;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--sidebar-muted-foreground);
+  height: 1.85rem;
+  margin-top: 6px;
+  padding: 2px 8px 3px 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: rgba(255, 255, 255, 0.90);
+}
+:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"] > li:nth-child(1 of :has(> [data-testid="sidebar-draft-row"]), :has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])))::before {
+  color: rgba(26, 28, 31, 0.88);
 }
 
-/* Quiet Codex-style section label before Active threads (always visible when active threads exist, even when nothing is Working) */
+/* Bold section label before Active threads (always visible when active threads exist, even when nothing is Working) */
 [data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-active-placeholder"] {
   order: -10 !important;
 }
 [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-testid="sidebar-active-placeholder"]:not(:has(> div)):has(+ li[data-thread-item]) {
-  height: 1.65rem !important;
-  margin: 2px 2px 2px 2px !important;
+  height: 1.85rem !important;
+  margin: 10px 2px 3px 2px !important;
   display: flex !important;
   align-items: center !important;
 }
 [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-testid="sidebar-active-placeholder"]:not(:has(> div)):has(+ li[data-thread-item])::before {
   content: "Threads";
   flex-shrink: 0;
-  padding-inline: 8px 8px;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--sidebar-muted-foreground);
+  padding-inline: 8px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: rgba(255, 255, 255, 0.90);
+}
+:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-testid="sidebar-active-placeholder"]:not(:has(> div)):has(+ li[data-thread-item])::before {
+  color: rgba(26, 28, 31, 0.88);
 }
 [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-testid="sidebar-active-placeholder"]:not(:has(> div)):has(+ li[data-thread-item])::after {
   content: "";
   flex: 1;
   height: 1px;
   margin-right: 6px;
-  background: color-mix(in oklab, var(--sidebar-border) 70%, transparent);
+  background: rgba(255, 255, 255, 0.14);
+}
+:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-testid="sidebar-active-placeholder"]:not(:has(> div)):has(+ li[data-thread-item])::after {
+  background: rgba(13, 13, 13, 0.14);
 }
 
 /* Snoozed & Settled sections cleanly ordered at bottom */
 [data-slot="sidebar"] li[data-testid="sidebar-snoozed-header"] {
   order: 10 !important;
-  margin-top: 8px !important;
+  margin-top: 12px !important;
   padding-top: 4px !important;
 }
 [data-slot="sidebar"] li[data-thread-item]:has([data-sidebar-parent="shelf:snoozed"]) {
@@ -228,7 +253,7 @@
 }
 [data-slot="sidebar"] li[data-testid="sidebar-settled-header"] {
   order: 20 !important;
-  margin-top: 8px !important;
+  margin-top: 12px !important;
   padding-top: 4px !important;
 }
 [data-slot="sidebar"] li[data-testid="sidebar-settled-placeholder"] {
@@ -241,12 +266,36 @@
   order: 25 !important;
 }
 
-/* Quiet Codex section header typography */
+/* Bold, high-contrast section header typography & crisp divider lines for Working / Snoozed / Settled */
 [data-slot="sidebar"] li[data-testid="sidebar-working-header"] > button,
 [data-slot="sidebar"] li[data-testid="sidebar-snoozed-header"] > button,
 [data-slot="sidebar"] li[data-testid="sidebar-settled-header"] > button {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.015em !important;
+  color: rgba(255, 255, 255, 0.90) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] li[data-testid="sidebar-working-header"] > button,
+:root:not(.dark) [data-slot="sidebar"] li[data-testid="sidebar-snoozed-header"] > button,
+:root:not(.dark) [data-slot="sidebar"] li[data-testid="sidebar-settled-header"] > button {
+  color: rgba(26, 28, 31, 0.88) !important;
+}
+[data-slot="sidebar"] li[data-testid="sidebar-working-header"] > button > span[aria-hidden="true"],
+[data-slot="sidebar"] li[data-testid="sidebar-snoozed-header"] > button > span[aria-hidden="true"],
+[data-slot="sidebar"] li[data-testid="sidebar-settled-header"] > button > span[aria-hidden="true"] {
+  visibility: visible !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] li[data-testid="sidebar-working-header"] > button > span[aria-hidden="true"],
+:root:not(.dark) [data-slot="sidebar"] li[data-testid="sidebar-snoozed-header"] > button > span[aria-hidden="true"],
+:root:not(.dark) [data-slot="sidebar"] li[data-testid="sidebar-settled-header"] > button > span[aria-hidden="true"] {
+  background: rgba(13, 13, 13, 0.14) !important;
+}
+[data-slot="sidebar"] li[data-testid="sidebar-working-header"] > button > span.tabular-nums,
+[data-slot="sidebar"] li[data-testid="sidebar-snoozed-header"] > button > span.tabular-nums,
+[data-slot="sidebar"] li[data-testid="sidebar-settled-header"] > button > span.tabular-nums {
   font-size: 11.5px !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   color: var(--sidebar-muted-foreground) !important;
 }
 
