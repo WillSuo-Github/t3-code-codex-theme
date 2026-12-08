@@ -2,7 +2,7 @@
    Codex App Theme & Multi-line Sidebar for T3 Code
    - Palette:  Exact Codex preset (#ffffff / #f9f9f9 light, #181818 / #121212 dark, #339cff accent)
    - User msg: Soft blush-pink bubble (#fceaf2 / #3d1f2b / #e7d7de code pill)
-   - Sections: Sticky Working -> Drafts -> Threads -> Snoozed -> Settled
+   - Sections: Sticky Working -> Pinned -> Drafts -> Threads -> Snoozed -> Settled
    - Rows:     Codex clean rounded multi-line cards
    - Selected: Codex quiet neutral filled row (no harsh border)
    - Working:  Codex calm muted/neutral spinner feel, pinned at top
@@ -43,12 +43,38 @@
   border-color: transparent !important;
 }
 
+/* 0.6 Working Spinner — replace static dashed circle with smooth spinning ring */
+@keyframes codex-working-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+[data-slot="sidebar"] [data-thread-item] .text-info-foreground svg.lucide-circle-dashed {
+  display: none !important;
+}
+[data-slot="sidebar"] [data-thread-item] .text-info-foreground:has(> svg.lucide-circle-dashed)::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 12px !important;
+  height: 12px !important;
+  flex-shrink: 0 !important;
+  border-radius: 9999px !important;
+  border: 1.75px solid color-mix(in oklab, currentColor 24%, transparent) !important;
+  border-top-color: currentColor !important;
+  box-sizing: border-box !important;
+  animation: codex-working-spin 0.8s linear infinite !important;
+}
+
 /* 1. Sidebar list layout: eliminate 1px flex gap so sticky items mask cleanly */
 [data-slot="sidebar"] [data-slot="sidebar-group"] > ul[role="presentation"] {
   gap: 0 !important;
 }
 
-/* 2. Section ordering: Working (sticky) -> Drafts -> Active Threads -> Snoozed -> Settled */
+/* 2. Section ordering: Working (sticky) -> Pinned -> Drafts -> Threads -> Snoozed -> Settled */
 [data-slot="sidebar"] li[data-testid="sidebar-working-header"] {
   order: -40 !important;
   margin-top: 0 !important;
@@ -110,23 +136,55 @@
   border-bottom: 1px solid var(--sidebar-border) !important;
 }
 
-/* Draft sessions & threads with unsent drafts right below Working */
+/* Pinned section right below Working (always visible when pinned threads exist) */
+[data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"] {
+  order: -35 !important;
+}
+[data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item]) {
+  height: 1.65rem !important;
+  margin: 2px 2px 2px 2px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+[data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item])::before {
+  content: "Pinned";
+  flex-shrink: 0;
+  padding-inline: 8px 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--sidebar-muted-foreground);
+}
+[data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item])::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-right: 6px;
+  background: color-mix(in oklab, var(--sidebar-border) 70%, transparent);
+}
+[data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"] ~ li[data-thread-item]:has(~ li[data-testid="sidebar-pinned-divider"]):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)) {
+  order: -34 !important;
+}
+[data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-divider"] {
+  order: -33 !important;
+}
+
+/* Draft sessions & threads with unsent drafts right below Pinned */
 [data-slot="sidebar"] li:has(> [data-testid="sidebar-draft-row"]) {
-  order: -30 !important;
+  order: -25 !important;
   padding: 2px 2px 5px 2px !important;
 }
-[data-slot="sidebar"] li[data-thread-item]:has([data-testid^="sidebar-draft-indicator-"]):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])) {
-  order: -29 !important;
+[data-slot="sidebar"] li[data-thread-item]:has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])) {
+  order: -24 !important;
   padding: 2px 2px 5px 2px !important;
 }
 [data-slot="sidebar"] li[data-testid="sidebar-draft-divider"] {
-  order: -28 !important;
+  order: -23 !important;
   margin: 2px 6px 4px 6px !important;
   background: var(--sidebar-border) !important;
 }
 
 /* Quiet Codex-style section label above Drafts */
-[data-slot="sidebar"] ul[role="presentation"] > li:nth-child(1 of :has(> [data-testid="sidebar-draft-row"]), :has([data-testid^="sidebar-draft-indicator-"]):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])))::before {
+[data-slot="sidebar"] ul[role="presentation"] > li:nth-child(1 of :has(> [data-testid="sidebar-draft-row"]), :has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])))::before {
   content: "Drafts";
   display: flex;
   align-items: center;
@@ -137,14 +195,17 @@
   color: var(--sidebar-muted-foreground);
 }
 
-/* Quiet Codex-style section label before Active threads when Working or Drafts exist above */
-[data-slot="sidebar"] ul[role="presentation"]:has([data-testid="sidebar-working-header"], [data-testid="sidebar-draft-row"], [data-testid^="sidebar-draft-indicator-"]) > li[data-testid="sidebar-active-placeholder"] {
+/* Quiet Codex-style section label before Active threads (always visible when active threads exist, even when nothing is Working) */
+[data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-active-placeholder"] {
+  order: -10 !important;
+}
+[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-testid="sidebar-active-placeholder"]:not(:has(> div)):has(+ li[data-thread-item]) {
   height: 1.65rem !important;
   margin: 2px 2px 2px 2px !important;
   display: flex !important;
   align-items: center !important;
 }
-[data-slot="sidebar"] ul[role="presentation"]:has([data-testid="sidebar-working-header"], [data-testid="sidebar-draft-row"], [data-testid^="sidebar-draft-indicator-"]) > li[data-testid="sidebar-active-placeholder"]::before {
+[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-testid="sidebar-active-placeholder"]:not(:has(> div)):has(+ li[data-thread-item])::before {
   content: "Threads";
   flex-shrink: 0;
   padding-inline: 8px 8px;
@@ -152,7 +213,7 @@
   font-weight: 500;
   color: var(--sidebar-muted-foreground);
 }
-[data-slot="sidebar"] ul[role="presentation"]:has([data-testid="sidebar-working-header"], [data-testid="sidebar-draft-row"], [data-testid^="sidebar-draft-indicator-"]) > li[data-testid="sidebar-active-placeholder"]::after {
+[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-testid="sidebar-active-placeholder"]:not(:has(> div)):has(+ li[data-thread-item])::after {
   content: "";
   flex: 1;
   height: 1px;
