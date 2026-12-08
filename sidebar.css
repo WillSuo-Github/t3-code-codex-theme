@@ -43,40 +43,7 @@
   border-color: transparent !important;
 }
 
-/* 0.6 Sci-Fi Working Loader — Quantum Gyroscope / Arc Reactor HUD + Holographic Telemetry FX */
-@keyframes codex-scifi-beam {
-  0% {
-    background-position: -140% 0;
-  }
-  100% {
-    background-position: 240% 0;
-  }
-}
-@keyframes codex-scifi-scan {
-  0% {
-    transform: translateX(-120%);
-  }
-  100% {
-    transform: translateX(120%);
-  }
-}
-@keyframes codex-scifi-aura-dark {
-  0%, 100% {
-    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12), inset 0 0 12px rgba(56, 189, 248, 0.05);
-  }
-  50% {
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.18), inset 0 0 18px rgba(167, 139, 250, 0.09);
-  }
-}
-@keyframes codex-scifi-aura-light {
-  0%, 100% {
-    box-shadow: 0 1px 2px rgba(2, 132, 199, 0.06), inset 0 0 10px rgba(56, 189, 248, 0.05);
-  }
-  50% {
-    box-shadow: 0 2px 10px rgba(2, 132, 199, 0.14), inset 0 0 14px rgba(99, 102, 241, 0.08);
-  }
-}
-
+/* 0.6 Sci-Fi Working Loader — Quantum Gyroscope / Arc Reactor HUD after "Working 3m" */
 [data-slot="sidebar"] [data-thread-item] .text-info-foreground svg.lucide-circle-dashed {
   display: none !important;
 }
@@ -335,97 +302,24 @@
    4. Codex-Faithful Row States (Working / Draft / Done / Selected)
    ========================================================================== */
 
-/* WORKING — Sci-Fi Holographic Telemetry Card (plasma top beam + diagonal light scan + breathing quantum aura) */
+/* WORKING — Codex calm neutral look (quiet card surface, sci-fi Quantum HUD loader) */
 [data-slot="sidebar"] [data-sidebar-row][data-sidebar-parent="shelf:working"],
 [data-slot="sidebar"] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-info-foreground) {
-  position: relative !important;
-  overflow: hidden !important;
-  background: color-mix(in oklab, #0ea5e9 7%, #16181d) !important;
-  border-color: rgba(56, 189, 248, 0.30) !important;
-  animation: codex-scifi-aura-dark 2.8s ease-in-out infinite !important;
+  background: #1a1a1a !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
   opacity: 1 !important;
 }
 :root:not(.dark) [data-slot="sidebar"] [data-sidebar-row][data-sidebar-parent="shelf:working"],
 :root:not(.dark) [data-slot="sidebar"] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-info-foreground) {
-  background: color-mix(in oklab, #0ea5e9 5%, #ffffff) !important;
-  border-color: rgba(2, 132, 199, 0.26) !important;
-  animation: codex-scifi-aura-light 2.8s ease-in-out infinite !important;
+  background: #ffffff !important;
+  border-color: rgba(13, 13, 13, 0.10) !important;
 }
-
-/* Top-edge holographic laser scanner beam */
-[data-slot="sidebar"] [data-testid="sidebar-row-card"][data-sidebar-parent="shelf:working"]::before,
-[data-slot="sidebar"] [data-testid="sidebar-row-card"]:has([class*="sidebar-status-slot"] .text-info-foreground)::before {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 0 auto 0 !important;
-  height: 1.5px !important;
-  z-index: 20 !important;
-  pointer-events: none !important;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(56, 189, 248, 0.25) 25%,
-    #38bdf8 46%,
-    #e0f2fe 50%,
-    #a78bfa 56%,
-    transparent 80%
-  ) !important;
-  background-size: 55% 100% !important;
-  background-repeat: no-repeat !important;
-  animation: codex-scifi-beam 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
-}
-:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"][data-sidebar-parent="shelf:working"]::before,
-:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"]:has([class*="sidebar-status-slot"] .text-info-foreground)::before {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(2, 132, 199, 0.22) 25%,
-    #0284c7 46%,
-    #38bdf8 50%,
-    #6366f1 56%,
-    transparent 80%
-  ) !important;
-  background-size: 55% 100% !important;
-  background-repeat: no-repeat !important;
-}
-
-/* Translucent holographic light curtain sweeping behind card text */
-[data-slot="sidebar"] [data-testid="sidebar-row-card"][data-sidebar-parent="shelf:working"]::after,
-[data-slot="sidebar"] [data-testid="sidebar-row-card"]:has([class*="sidebar-status-slot"] .text-info-foreground)::after {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 1 !important;
-  pointer-events: none !important;
-  background: linear-gradient(
-    108deg,
-    transparent 24%,
-    rgba(56, 189, 248, 0.085) 45%,
-    rgba(167, 139, 250, 0.07) 52%,
-    transparent 74%
-  ) !important;
-  animation: codex-scifi-scan 3.4s linear infinite !important;
-}
-:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"][data-sidebar-parent="shelf:working"]::after,
-:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"]:has([class*="sidebar-status-slot"] .text-info-foreground)::after {
-  background: linear-gradient(
-    108deg,
-    transparent 24%,
-    rgba(2, 132, 199, 0.065) 45%,
-    rgba(99, 102, 241, 0.055) 52%,
-    transparent 74%
-  ) !important;
-}
-
-/* Luminous cyan-ice Working status label */
 [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-info-foreground {
-  color: #7dd3fc !important;
+  color: rgba(255, 255, 255, 0.72) !important;
   font-weight: 500 !important;
-  text-shadow: 0 0 8px rgba(56, 189, 248, 0.42) !important;
 }
 :root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-info-foreground {
-  color: #0284c7 !important;
-  text-shadow: none !important;
+  color: rgba(26, 28, 31, 0.68) !important;
 }
 
 /* DRAFT — Codex subtle dashed card */
@@ -505,11 +399,11 @@
 /* Selected + WORKING */
 [data-slot="sidebar"] [data-sidebar-row][aria-current="page"][data-sidebar-parent="shelf:working"],
 [data-slot="sidebar"] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] .text-info-foreground) {
-  background: color-mix(in oklab, #0ea5e9 11%, #23262d) !important;
-  border-color: rgba(56, 189, 248, 0.46) !important;
+  background: #272727 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
 }
 :root:not(.dark) [data-slot="sidebar"] [data-sidebar-row][aria-current="page"][data-sidebar-parent="shelf:working"],
 :root:not(.dark) [data-slot="sidebar"] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] .text-info-foreground) {
-  background: color-mix(in oklab, #0ea5e9 8%, #eaeff5) !important;
-  border-color: rgba(2, 132, 199, 0.40) !important;
+  background: #ebebeb !important;
+  border-color: rgba(13, 13, 13, 0.14) !important;
 }
