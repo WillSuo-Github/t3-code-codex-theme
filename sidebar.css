@@ -1,0 +1,352 @@
+/* ==========================================================================
+   Codex App Theme & Multi-line Sidebar for T3 Code
+   - Palette:  Exact Codex preset (#ffffff / #f9f9f9 light, #181818 / #121212 dark, #339cff accent)
+   - User msg: Soft blush-pink bubble (#fceaf2 / #3d1f2b / #e7d7de code pill)
+   - Sections: Sticky Working -> Drafts -> Threads -> Snoozed -> Settled
+   - Rows:     Codex clean rounded multi-line cards
+   - Selected: Codex quiet neutral filled row (no harsh border)
+   - Working:  Codex calm muted/neutral spinner feel, pinned at top
+   - Done:     Codex signature #339cff accent blue dot/pill + gentle blue wash
+   ========================================================================== */
+
+/* 0. Prevent top-edge clipping & scroll-fade masking on top/sticky items */
+[data-slot="sidebar"] [data-slot="scroll-area-viewport"] {
+  --fade-size: 0px !important;
+}
+[data-slot="sidebar"] [data-slot="sidebar-content"] > [data-slot="sidebar-group"]:first-child {
+  padding-top: 6px !important;
+}
+[data-slot="sidebar"] li[data-testid="sidebar-pinned-header"],
+[data-slot="sidebar"] li[data-testid="sidebar-pinned-divider"] {
+  margin-bottom: 0 !important;
+}
+
+/* 0.5 User Message Bubble — Exact Soft Blush Pink */
+[data-user-message-bubble] {
+  background-color: #341e29 !important;
+  color: #fceaf2 !important;
+  border-color: transparent !important;
+}
+[data-user-message-bubble] code:not(pre code) {
+  background-color: #4a2c3b !important;
+  color: #fceaf2 !important;
+  border-color: transparent !important;
+}
+:root:not(.dark) [data-user-message-bubble] {
+  background-color: #fceaf2 !important;
+  color: #3d1f2b !important;
+  border-color: transparent !important;
+}
+:root:not(.dark) [data-user-message-bubble] code:not(pre code) {
+  background-color: #e7d7de !important;
+  color: #3d1f2b !important;
+  border-color: transparent !important;
+}
+
+/* 1. Sidebar list layout: eliminate 1px flex gap so sticky items mask cleanly */
+[data-slot="sidebar"] [data-slot="sidebar-group"] > ul[role="presentation"] {
+  gap: 0 !important;
+}
+
+/* 2. Section ordering: Working (sticky) -> Drafts -> Active Threads -> Snoozed -> Settled */
+[data-slot="sidebar"] li[data-testid="sidebar-working-header"] {
+  order: -40 !important;
+  margin-top: 0 !important;
+  margin-inline: 0 !important;
+  padding: 2px 2px 2px 2px !important;
+  height: 2rem !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 35 !important;
+  background: var(--sidebar) !important;
+}
+
+/* Working rows sticky right below header */
+[data-slot="sidebar"] li[data-thread-item]:has([data-sidebar-parent="shelf:working"]),
+[data-slot="sidebar"] li[data-thread-item]:has([class*="sidebar-status-slot"] .text-info-foreground):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])) {
+  order: -39 !important;
+  position: sticky !important;
+  top: 2rem !important;
+  z-index: 34 !important;
+  content-visibility: visible !important;
+  background: var(--sidebar) !important;
+  padding: 2px 2px 5px 2px !important;
+}
+
+/* Stack up to 3 sticky working cards cleanly without overlapping */
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(1 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
+  top: 2rem !important;
+  z-index: 34 !important;
+}
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(2 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
+  top: calc(2rem + 5.4375rem) !important;
+  z-index: 33 !important;
+}
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(3 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
+  top: calc(2rem + 10.875rem) !important;
+  z-index: 32 !important;
+}
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(n+4 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
+  top: calc(2rem + 10.875rem) !important;
+  z-index: 31 !important;
+}
+
+/* If working shelf header is absent, stick working cards starting at top: 0 */
+[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-working-header"])) > li[data-thread-item]:nth-child(1 of :has([class*="sidebar-status-slot"] .text-info-foreground)) {
+  top: 0 !important;
+  padding-top: 4px !important;
+}
+[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-working-header"])) > li[data-thread-item]:nth-child(2 of :has([class*="sidebar-status-slot"] .text-info-foreground)) {
+  top: 5.5625rem !important;
+}
+[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-working-header"])) > li[data-thread-item]:nth-child(n+3 of :has([class*="sidebar-status-slot"] .text-info-foreground)) {
+  top: 11rem !important;
+}
+
+/* Quiet Codex hairline under the last sticky working item */
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-last-child(1 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
+  padding-bottom: 7px !important;
+  margin-bottom: 4px !important;
+  border-bottom: 1px solid var(--sidebar-border) !important;
+}
+
+/* Draft sessions & threads with unsent drafts right below Working */
+[data-slot="sidebar"] li:has(> [data-testid="sidebar-draft-row"]) {
+  order: -30 !important;
+  padding: 2px 2px 5px 2px !important;
+}
+[data-slot="sidebar"] li[data-thread-item]:has([data-testid^="sidebar-draft-indicator-"]):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])) {
+  order: -29 !important;
+  padding: 2px 2px 5px 2px !important;
+}
+[data-slot="sidebar"] li[data-testid="sidebar-draft-divider"] {
+  order: -28 !important;
+  margin: 2px 6px 4px 6px !important;
+  background: var(--sidebar-border) !important;
+}
+
+/* Quiet Codex-style section label above Drafts */
+[data-slot="sidebar"] ul[role="presentation"] > li:nth-child(1 of :has(> [data-testid="sidebar-draft-row"]), :has([data-testid^="sidebar-draft-indicator-"]):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])))::before {
+  content: "Drafts";
+  display: flex;
+  align-items: center;
+  height: 1.5rem;
+  padding: 2px 8px 2px 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--sidebar-muted-foreground);
+}
+
+/* Quiet Codex-style section label before Active threads when Working or Drafts exist above */
+[data-slot="sidebar"] ul[role="presentation"]:has([data-testid="sidebar-working-header"], [data-testid="sidebar-draft-row"], [data-testid^="sidebar-draft-indicator-"]) > li[data-testid="sidebar-active-placeholder"] {
+  height: 1.65rem !important;
+  margin: 2px 2px 2px 2px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+[data-slot="sidebar"] ul[role="presentation"]:has([data-testid="sidebar-working-header"], [data-testid="sidebar-draft-row"], [data-testid^="sidebar-draft-indicator-"]) > li[data-testid="sidebar-active-placeholder"]::before {
+  content: "Threads";
+  flex-shrink: 0;
+  padding-inline: 8px 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--sidebar-muted-foreground);
+}
+[data-slot="sidebar"] ul[role="presentation"]:has([data-testid="sidebar-working-header"], [data-testid="sidebar-draft-row"], [data-testid^="sidebar-draft-indicator-"]) > li[data-testid="sidebar-active-placeholder"]::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-right: 6px;
+  background: color-mix(in oklab, var(--sidebar-border) 70%, transparent);
+}
+
+/* Snoozed & Settled sections cleanly ordered at bottom */
+[data-slot="sidebar"] li[data-testid="sidebar-snoozed-header"] {
+  order: 10 !important;
+  margin-top: 8px !important;
+  padding-top: 4px !important;
+}
+[data-slot="sidebar"] li[data-thread-item]:has([data-sidebar-parent="shelf:snoozed"]) {
+  order: 11 !important;
+}
+[data-slot="sidebar"] li[data-testid="sidebar-settled-header"] {
+  order: 20 !important;
+  margin-top: 8px !important;
+  padding-top: 4px !important;
+}
+[data-slot="sidebar"] li[data-testid="sidebar-settled-placeholder"] {
+  order: 21 !important;
+}
+[data-slot="sidebar"] li[data-thread-item]:has([data-sidebar-parent="shelf:settled"]) {
+  order: 22 !important;
+}
+[data-slot="sidebar"] li:has(> [data-sidebar-row="settled:more"]) {
+  order: 25 !important;
+}
+
+/* Quiet Codex section header typography */
+[data-slot="sidebar"] li[data-testid="sidebar-working-header"] > button,
+[data-slot="sidebar"] li[data-testid="sidebar-snoozed-header"] > button,
+[data-slot="sidebar"] li[data-testid="sidebar-settled-header"] > button {
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  color: var(--sidebar-muted-foreground) !important;
+}
+
+/* ==========================================================================
+   3. Codex Clean Multi-line Card Rows
+   ========================================================================== */
+[data-slot="sidebar"] li[data-thread-item] {
+  padding: 2px 2px 5px 2px !important;
+}
+
+/* Base multi-line card: calm, clean, Codex rounded-lg (10px) */
+[data-slot="sidebar"] [data-testid="sidebar-row-card"],
+[data-slot="sidebar"] [data-testid="sidebar-draft-row"] {
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  background: #181818 !important;
+  box-shadow: none !important;
+  transition: background-color 120ms ease, border-color 120ms ease !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"],
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-draft-row"] {
+  border: 1px solid rgba(13, 13, 13, 0.065) !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 1.5px rgba(13, 13, 13, 0.025) !important;
+}
+
+/* Hover state: Codex bg-secondary-ghost-hover */
+[data-slot="sidebar"] [data-testid="sidebar-row-card"]:hover,
+[data-slot="sidebar"] [data-testid="sidebar-draft-row"]:hover {
+  background: #202020 !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"]:hover,
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-draft-row"]:hover {
+  background: #f3f3f3 !important;
+  border-color: rgba(13, 13, 13, 0.09) !important;
+}
+
+/* Compact slim rows (Snoozed / Settled) */
+[data-slot="sidebar"] [data-testid="sidebar-row-slim"] {
+  border-radius: 8px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+}
+[data-slot="sidebar"] [data-testid="sidebar-row-slim"]:hover {
+  background: #1e1e1e !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-slim"]:hover {
+  background: #efefef !important;
+}
+
+/* ==========================================================================
+   4. Codex-Faithful Row States (Working / Draft / Done / Selected)
+   ========================================================================== */
+
+/* WORKING — Codex calm neutral look (quiet spinner, subtle crisp card) */
+[data-slot="sidebar"] [data-sidebar-row][data-sidebar-parent="shelf:working"],
+[data-slot="sidebar"] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-info-foreground) {
+  background: #1a1a1a !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  opacity: 1 !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-sidebar-row][data-sidebar-parent="shelf:working"],
+:root:not(.dark) [data-slot="sidebar"] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-info-foreground) {
+  background: #ffffff !important;
+  border-color: rgba(13, 13, 13, 0.10) !important;
+}
+[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-info-foreground {
+  color: rgba(255, 255, 255, 0.72) !important;
+  font-weight: 500 !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-info-foreground {
+  color: rgba(26, 28, 31, 0.68) !important;
+}
+
+/* DRAFT — Codex subtle dashed card */
+[data-slot="sidebar"] [data-testid="sidebar-draft-row"],
+[data-slot="sidebar"] [data-testid="sidebar-row-card"]:has([data-testid^="sidebar-draft-indicator-"]) {
+  border-style: dashed !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-draft-row"],
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"]:has([data-testid^="sidebar-draft-indicator-"]) {
+  border-style: dashed !important;
+  border-color: rgba(13, 13, 13, 0.18) !important;
+}
+
+/* DONE (Completed / Unread) — Codex signature #339cff accent blue dot + clean blue tint */
+[data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has(.text-success-foreground) {
+  background: color-mix(in oklab, #339cff 9%, #181818) !important;
+  border-color: color-mix(in oklab, #339cff 28%, transparent) !important;
+}
+[data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has(.text-success-foreground):hover {
+  background: color-mix(in oklab, #339cff 13%, #181818) !important;
+  border-color: color-mix(in oklab, #339cff 38%, transparent) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has(.text-success-foreground) {
+  background: color-mix(in oklab, #339cff 7%, #ffffff) !important;
+  border-color: color-mix(in oklab, #339cff 26%, transparent) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has(.text-success-foreground):hover {
+  background: color-mix(in oklab, #339cff 11%, #ffffff) !important;
+  border-color: color-mix(in oklab, #339cff 36%, transparent) !important;
+}
+
+/* Codex accent blue dot + crisp label for Done badge */
+[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-success-foreground {
+  color: #339cff !important;
+  background: color-mix(in oklab, #339cff 14%, transparent) !important;
+  border-radius: 9999px !important;
+  padding: 0 7px !important;
+  height: 18px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-success-foreground {
+  color: #0169cc !important;
+  background: color-mix(in oklab, #339cff 14%, #ffffff) !important;
+}
+
+/* SELECTED / ACTIVE — Codex quiet neutral filled surface */
+[data-slot="sidebar"] [data-testid="sidebar-row-card"][aria-current="page"],
+[data-slot="sidebar"] [data-testid="sidebar-draft-row"][aria-current="page"],
+[data-slot="sidebar"] [data-testid="sidebar-row-slim"][aria-current="page"] {
+  background: #272727 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  border-style: solid !important;
+  box-shadow: none !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"][aria-current="page"],
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-draft-row"][aria-current="page"],
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-slim"][aria-current="page"] {
+  background: #ebebeb !important;
+  border-color: rgba(13, 13, 13, 0.11) !important;
+  border-style: solid !important;
+  box-shadow: none !important;
+}
+
+/* Selected + DONE: Codex selected fill with subtle #339cff border accent */
+[data-slot="sidebar"] [data-thread-item] [data-sidebar-row][aria-current="page"]:has(.text-success-foreground) {
+  background: color-mix(in oklab, #339cff 14%, #272727) !important;
+  border-color: color-mix(in oklab, #339cff 45%, transparent) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [data-sidebar-row][aria-current="page"]:has(.text-success-foreground) {
+  background: color-mix(in oklab, #339cff 11%, #ebebeb) !important;
+  border-color: color-mix(in oklab, #339cff 40%, transparent) !important;
+}
+
+/* Selected + WORKING */
+[data-slot="sidebar"] [data-sidebar-row][aria-current="page"][data-sidebar-parent="shelf:working"],
+[data-slot="sidebar"] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] .text-info-foreground) {
+  background: #272727 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-sidebar-row][aria-current="page"][data-sidebar-parent="shelf:working"],
+:root:not(.dark) [data-slot="sidebar"] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] .text-info-foreground) {
+  background: #ebebeb !important;
+  border-color: rgba(13, 13, 13, 0.14) !important;
+}

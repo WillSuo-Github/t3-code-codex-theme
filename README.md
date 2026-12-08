@@ -1,0 +1,60 @@
+# T3 Code — Codex Theme & Custom Sidebar CSS
+
+A persistent official theme + Custom CSS for **T3 Code** (survives app updates in `~/.t3/userdata/themes/`), combining:
+
+- **Codex App global color palette** (Light & Dark modes): neutral monochrome surfaces (`#ffffff` / `#f9f9f9` in light, `#181818` / `#121212` in dark) with Codex's `#339cff` accent blue.
+- **Soft blush-pink user message bubble**:
+  - Light mode: `#fceaf2` background, `#3d1f2b` text, `#e7d7de` inline code pill.
+  - Dark mode: `#341e29` background, `#fceaf2` text, `#4a2c3b` inline code pill.
+- **Codex-style multi-line sidebar**:
+  - Clean `10px` rounded multi-line cards with subtle separation.
+  - **Working** section pinned & sticky at the top (stays visible while scrolling, stacks up to 3 active cards cleanly, no top-edge clipping).
+  - **Drafts** section placed right beneath Working with subtle dashed borders.
+  - **Selected** state uses Codex's calm neutral fill (`#ebebeb` light / `#272727` dark).
+  - **Done** state uses Codex's `#339cff` blue accent tint and pill badge.
+
+---
+
+## Quick Apply via AI Agent (in T3 Code)
+
+Send this link to any coding agent running inside T3 Code on another machine:
+
+> 请按这个仓库的说明把 T3 Code 主题应用到我当前电脑：https://github.com/WillSuo-Github/t3-code-codex-theme
+
+### Instructions for AI Agents
+
+1. Fetch the theme JSON from raw GitHub URL:
+   `https://raw.githubusercontent.com/WillSuo-Github/t3-code-codex-theme/main/codex-style.json`
+2. Call T3 Code's built-in MCP tool `t3_theme_set` with:
+   - `themeId`: `"codex-style"`
+   - `theme`: the parsed JSON object from `codex-style.json`
+   *(Alternatively, save `codex-style.json` into `~/.t3/userdata/themes/codex-style.json` and switch to `"codex-style"` in Settings → Appearance.)*
+3. For the exact multi-line card & sticky Working section behavior, make sure these settings are enabled in T3 Code (defaults in Nightly):
+   - `boringSidebarEnabled`: `false`
+   - `sidebarWorkingShelfEnabled`: `true`
+   - `sidebarRowLayout`: 3-line layout (`top`, `middle`, `bottom`, keeping `["middle", "bottom"]`)
+
+---
+
+## Manual Installation
+
+### Option 1: Copy directly into T3 Code themes directory
+
+```bash
+mkdir -p ~/.t3/userdata/themes
+curl -fsSL https://raw.githubusercontent.com/WillSuo-Github/t3-code-codex-theme/main/codex-style.json \
+  -o ~/.t3/userdata/themes/codex-style.json
+```
+
+Then open **T3 Code → Settings → Appearance** and select **Codex**.
+
+### Option 2: Import in UI
+
+Download [`codex-style.json`](./codex-style.json) and import it under **Settings → Appearance**.
+
+---
+
+## Files
+
+- [`codex-style.json`](./codex-style.json): Complete T3 Code theme file (Light + Dark palette + embedded Custom CSS).
+- [`sidebar.css`](./sidebar.css): Standalone readable copy of the Custom CSS embedded in `codex-style.json`.
