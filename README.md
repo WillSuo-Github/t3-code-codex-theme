@@ -8,7 +8,7 @@ A persistent official theme + Custom CSS for **T3 Code** (survives app updates i
   - Dark mode: `#341e29` background, `#fceaf2` text, `#4a2c3b` inline code pill.
 - **Codex-style multi-line sidebar**:
   - Clean `10px` rounded multi-line cards with subtle separation.
-  - **Working** section pinned & sticky at the top with a smooth spinning loader ring (replaces the static dashed circle, stays visible while scrolling, stacks up to 3 active cards cleanly, no top-edge clipping).
+  - **Working** section pinned & sticky at the top with a 3×3 neural compute matrix loader placed after the `Working` status text (replaces the static dashed circle, stays visible while scrolling, stacks up to 3 active cards cleanly, no top-edge clipping).
   - Clear persistent section headers in order: **Working → Pinned → Drafts → Threads → Snoozed → Settled** (`Pinned` and `Threads` headers remain visible even when no tasks are working).
   - **Drafts** cards feature subtle dashed borders.
   - **Selected** state uses Codex's calm neutral fill (`#ebebeb` light / `#272727` dark).
