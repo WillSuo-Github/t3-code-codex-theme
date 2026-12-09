@@ -94,6 +94,66 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='1.2' y='1.2' width='3.6' height='3.6' rx='1.1' fill='%2371717a' opacity='0.16'/%3E%3Crect x='7.2' y='1.2' width='3.6' height='3.6' rx='1.1' fill='%2371717a' opacity='0.16'/%3E%3Crect x='13.2' y='1.2' width='3.6' height='3.6' rx='1.1' fill='%2371717a' opacity='0.16'/%3E%3Crect x='1.2' y='13.2' width='3.6' height='3.6' rx='1.1' fill='%2371717a' opacity='0.16'/%3E%3Crect x='7.2' y='13.2' width='3.6' height='3.6' rx='1.1' fill='%2371717a' opacity='0.16'/%3E%3Crect x='13.2' y='13.2' width='3.6' height='3.6' rx='1.1' fill='%2371717a' opacity='0.16'/%3E%3Crect x='1.2' y='7.2' width='3.6' height='3.6' rx='1.1' fill='%23d97706' opacity='0.22'%3E%3Canimate attributeName='opacity' values='0.22;0.96;0.40;0.22' keyTimes='0;0.22;0.52;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.8s' begin='-1.80s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23f59e0b;%23b45309;%23f59e0b;%23f59e0b' keyTimes='0;0.22;0.55;1' dur='1.8s' begin='-1.80s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='7.2' y='7.2' width='3.6' height='3.6' rx='1.1' fill='%23d97706' opacity='0.22'%3E%3Canimate attributeName='opacity' values='0.22;0.96;0.40;0.22' keyTimes='0;0.22;0.52;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.8s' begin='-1.52s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23f59e0b;%23b45309;%23f59e0b;%23f59e0b' keyTimes='0;0.22;0.55;1' dur='1.8s' begin='-1.52s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='13.2' y='7.2' width='3.6' height='3.6' rx='1.1' fill='%23d97706' opacity='0.22'%3E%3Canimate attributeName='opacity' values='0.22;0.96;0.40;0.22' keyTimes='0;0.22;0.52;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.8s' begin='-1.24s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23f59e0b;%23b45309;%23f59e0b;%23f59e0b' keyTimes='0;0.22;0.55;1' dur='1.8s' begin='-1.24s' repeatCount='indefinite'/%3E%3C/rect%3E%3C/svg%3E") !important;
 }
 
+/* 0.8 Remote Machine Icon — Deterministic Fixed Color per Machine (Local stays muted)
+   data-thread-item starts with "<environmentId>:<threadId>".
+   Local machine UUID excluded below: 7416ece3-df9e-480e-8213-d94d50567713 */
+[data-slot="sidebar"] li[data-thread-item^="0" i] { --t3-remote-env-color: #60a5fa; }
+[data-slot="sidebar"] li[data-thread-item^="1" i] { --t3-remote-env-color: #34d399; }
+[data-slot="sidebar"] li[data-thread-item^="2" i] { --t3-remote-env-color: #a78bfa; }
+[data-slot="sidebar"] li[data-thread-item^="3" i] { --t3-remote-env-color: #fb923c; }
+[data-slot="sidebar"] li[data-thread-item^="4" i] { --t3-remote-env-color: #fb7185; }
+[data-slot="sidebar"] li[data-thread-item^="5" i] { --t3-remote-env-color: #2dd4bf; }
+[data-slot="sidebar"] li[data-thread-item^="6" i] { --t3-remote-env-color: #fbbf24; }
+[data-slot="sidebar"] li[data-thread-item^="7" i] { --t3-remote-env-color: #818cf8; }
+[data-slot="sidebar"] li[data-thread-item^="8" i] { --t3-remote-env-color: #e879f9; }
+[data-slot="sidebar"] li[data-thread-item^="9" i] { --t3-remote-env-color: #38bdf8; }
+[data-slot="sidebar"] li[data-thread-item^="a" i] { --t3-remote-env-color: #a3e635; }
+[data-slot="sidebar"] li[data-thread-item^="b" i] { --t3-remote-env-color: #f87171; }
+[data-slot="sidebar"] li[data-thread-item^="c" i] { --t3-remote-env-color: #c084fc; }
+[data-slot="sidebar"] li[data-thread-item^="d" i] { --t3-remote-env-color: #22d3ee; }
+[data-slot="sidebar"] li[data-thread-item^="e" i] { --t3-remote-env-color: #ff8a65; }
+[data-slot="sidebar"] li[data-thread-item^="f" i] { --t3-remote-env-color: #4ade80; }
+
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="0" i] { --t3-remote-env-color: #2563eb; }
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="1" i] { --t3-remote-env-color: #059669; }
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="2" i] { --t3-remote-env-color: #7c3aed; }
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="3" i] { --t3-remote-env-color: #ea580c; }
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="4" i] { --t3-remote-env-color: #e11d48; }
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="5" i] { --t3-remote-env-color: #0d9488; }
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="6" i] { --t3-remote-env-color: #d97706; }
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="7" i] { --t3-remote-env-color: #4f46e5; }
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="8" i] { --t3-remote-env-color: #c026d3; }
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="9" i] { --t3-remote-env-color: #0284c7; }
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="a" i] { --t3-remote-env-color: #65a30d; }
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="b" i] { --t3-remote-env-color: #dc2626; }
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="c" i] { --t3-remote-env-color: #9333ea; }
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="d" i] { --t3-remote-env-color: #0891b2; }
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="e" i] { --t3-remote-env-color: #e05a2b; }
+:root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="f" i] { --t3-remote-env-color: #16a34a; }
+
+/* Replace remote machine icon with a crisp 2-tier Remote Server Rack icon colored per machine */
+[data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) span.text-secondary-label > svg.size-3\.5.text-icon-muted:has(+ span.truncate),
+[data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) span[role="img"][aria-label] > svg.size-3\.5.text-icon-muted {
+  display: none !important;
+}
+[data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) span.text-secondary-label:has(> svg.size-3\.5.text-icon-muted + span.truncate)::before,
+[data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) span[role="img"][aria-label]:has(> svg.size-3\.5.text-icon-muted)::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0 !important;
+  background-color: var(--t3-remote-env-color) !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  -webkit-mask-size: contain !important;
+  mask-size: contain !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2.5' y='3' width='19' height='7.5' rx='2' fill='none' stroke='black' stroke-width='2.1'/%3E%3Ccircle cx='6.5' cy='6.75' r='1.15' fill='black'/%3E%3Cline x1='11' y1='6.75' x2='17.5' y2='6.75' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='2.5' y='13.5' width='19' height='7.5' rx='2' fill='none' stroke='black' stroke-width='2.1'/%3E%3Ccircle cx='6.5' cy='17.25' r='1.15' fill='black'/%3E%3Cline x1='11' y1='17.25' x2='17.5' y2='17.25' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2.5' y='3' width='19' height='7.5' rx='2' fill='none' stroke='black' stroke-width='2.1'/%3E%3Ccircle cx='6.5' cy='6.75' r='1.15' fill='black'/%3E%3Cline x1='11' y1='6.75' x2='17.5' y2='6.75' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='2.5' y='13.5' width='19' height='7.5' rx='2' fill='none' stroke='black' stroke-width='2.1'/%3E%3Ccircle cx='6.5' cy='17.25' r='1.15' fill='black'/%3E%3Cline x1='11' y1='17.25' x2='17.5' y2='17.25' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+}
+
 /* 1. Sidebar list layout: eliminate 1px flex gap so sticky items mask cleanly */
 [data-slot="sidebar"] [data-slot="sidebar-group"] > ul[role="presentation"] {
   gap: 0 !important;

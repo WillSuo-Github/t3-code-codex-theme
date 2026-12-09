@@ -9,6 +9,8 @@ A persistent official theme + Custom CSS for **T3 Code** (survives app updates i
 - **Codex-style multi-line sidebar**:
   - Clean `10px` rounded multi-line cards with subtle separation.
   - **Working** section pinned & sticky at the top with a 3×3 neural compute matrix loader placed after the `Working` status text (replaces the static dashed circle, stays visible while scrolling, stacks up to 3 active cards cleanly, no top-edge clipping).
+  - **Waiting** status pairs with Working using a matching 3×3 standby matrix (dim neutral frame + warm amber middle-row pulse) placed after the `Waiting` text.
+  - **Remote machine icons** replace the default machine icon on all non-local threads with a crisp 2-tier **Remote Server** rack icon colored deterministically per machine (`0`–`f` UUID prefix palette), while the local machine stays muted gray.
   - Clear persistent section headers in order: **Working → Pinned → Drafts → Threads → Snoozed → Settled** (`Pinned` and `Threads` headers remain visible even when no tasks are working).
   - **Drafts** cards feature subtle dashed borders.
   - **Selected** state uses Codex's calm neutral fill (`#ebebeb` light / `#272727` dark).
@@ -26,11 +28,12 @@ Send this link to any coding agent running inside T3 Code on another machine:
 
 1. Fetch the theme JSON from raw GitHub URL:
    `https://raw.githubusercontent.com/WillSuo-Github/t3-code-codex-theme/main/codex-style.json`
-2. Call T3 Code's built-in MCP tool `t3_theme_set` with:
+2. Read the target machine's local environment UUID from `~/.t3/userdata/environment-id` (or via `t3_environment_read`) and replace the placeholder local UUID `7416ece3-df9e-480e-8213-d94d50567713` in `theme.css` with that machine's local UUID so the local machine keeps its muted icon while all linked remote machines get colored Remote Server icons.
+3. Call T3 Code's built-in MCP tool `t3_theme_set` with:
    - `themeId`: `"codex-style"`
    - `theme`: the parsed JSON object from `codex-style.json`
    *(Alternatively, save `codex-style.json` into `~/.t3/userdata/themes/codex-style.json` and switch to `"codex-style"` in Settings → Appearance.)*
-3. For the exact multi-line card & sticky Working section behavior, make sure these settings are enabled in T3 Code (defaults in Nightly):
+4. For the exact multi-line card & sticky Working section behavior, make sure these settings are enabled in T3 Code (defaults in Nightly):
    - `boringSidebarEnabled`: `false`
    - `sidebarWorkingShelfEnabled`: `true`
    - `sidebarRowLayout`: 3-line layout (`top`, `middle`, `bottom`, keeping `["middle", "bottom"]`)
