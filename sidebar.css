@@ -133,11 +133,11 @@
 
 /* Replace remote machine icon with a crisp 2-tier Remote Server Rack icon colored per machine */
 [data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) span.text-secondary-label > svg.size-3\.5.text-icon-muted:has(+ span.truncate),
-[data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) span[role="img"][aria-label] > svg.size-3\.5.text-icon-muted {
+[data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) span[role="img"][aria-label]:not(.text-secondary-label):not(.text-xs) > svg.size-3\.5.text-icon-muted {
   display: none !important;
 }
 [data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) span.text-secondary-label:has(> svg.size-3\.5.text-icon-muted + span.truncate)::before,
-[data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) span[role="img"][aria-label]:has(> svg.size-3\.5.text-icon-muted)::before {
+[data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) span[role="img"][aria-label]:not(.text-secondary-label):not(.text-xs):has(> svg.size-3\.5.text-icon-muted)::before {
   content: "" !important;
   display: inline-block !important;
   width: 14px !important;
