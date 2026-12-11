@@ -131,7 +131,7 @@
 :root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="e" i] { --t3-remote-env-color: #e05a2b; }
 :root:not(.dark) [data-slot="sidebar"] li[data-thread-item^="f" i] { --t3-remote-env-color: #16a34a; }
 
-/* Replace remote machine icon with a crisp 2-tier Remote Server Rack icon colored per machine */
+/* Replace remote machine icon with Codex-style remote laptop + dotted network icon colored per machine */
 [data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) span.text-secondary-label > svg.size-3\.5.text-icon-muted:has(+ span.truncate),
 [data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) div > span[role="img"][aria-label]:not([data-testid]):not(.text-secondary-label):not(.text-xs) > svg.size-3\.5.text-icon-muted {
   display: none !important;
@@ -140,8 +140,8 @@
 [data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) div > span[role="img"][aria-label]:not([data-testid]):not(.text-secondary-label):not(.text-xs):has(> svg.size-3\.5.text-icon-muted)::before {
   content: "" !important;
   display: inline-block !important;
-  width: 14px !important;
-  height: 14px !important;
+  width: 15px !important;
+  height: 15px !important;
   flex-shrink: 0 !important;
   background-color: var(--t3-remote-env-color) !important;
   -webkit-mask-repeat: no-repeat !important;
@@ -150,8 +150,8 @@
   mask-position: center !important;
   -webkit-mask-size: contain !important;
   mask-size: contain !important;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2.5' y='3' width='19' height='7.5' rx='2' fill='none' stroke='black' stroke-width='2.1'/%3E%3Ccircle cx='6.5' cy='6.75' r='1.15' fill='black'/%3E%3Cline x1='11' y1='6.75' x2='17.5' y2='6.75' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='2.5' y='13.5' width='19' height='7.5' rx='2' fill='none' stroke='black' stroke-width='2.1'/%3E%3Ccircle cx='6.5' cy='17.25' r='1.15' fill='black'/%3E%3Cline x1='11' y1='17.25' x2='17.5' y2='17.25' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2.5' y='3' width='19' height='7.5' rx='2' fill='none' stroke='black' stroke-width='2.1'/%3E%3Ccircle cx='6.5' cy='6.75' r='1.15' fill='black'/%3E%3Cline x1='11' y1='6.75' x2='17.5' y2='6.75' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='2.5' y='13.5' width='19' height='7.5' rx='2' fill='none' stroke='black' stroke-width='2.1'/%3E%3Ccircle cx='6.5' cy='17.25' r='1.15' fill='black'/%3E%3Cline x1='11' y1='17.25' x2='17.5' y2='17.25' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 11.4V5.2C5.5 4.26 6.26 3.5 7.2 3.5H16.8C17.74 3.5 18.5 4.26 18.5 5.2V11.4' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='3.4' y='11.2' width='17.2' height='3.3' rx='1.65' fill='none' stroke='black' stroke-width='2.1'/%3E%3Ccircle cx='12' cy='18.1' r='1.15' fill='black'/%3E%3Ccircle cx='4.4' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='8.2' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='12' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='15.8' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='19.6' cy='21.4' r='1.15' fill='black'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 11.4V5.2C5.5 4.26 6.26 3.5 7.2 3.5H16.8C17.74 3.5 18.5 4.26 18.5 5.2V11.4' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='3.4' y='11.2' width='17.2' height='3.3' rx='1.65' fill='none' stroke='black' stroke-width='2.1'/%3E%3Ccircle cx='12' cy='18.1' r='1.15' fill='black'/%3E%3Ccircle cx='4.4' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='8.2' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='12' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='15.8' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='19.6' cy='21.4' r='1.15' fill='black'/%3E%3C/svg%3E") !important;
 }
 
 /* 1. Sidebar list layout: eliminate 1px flex gap so sticky items mask cleanly */
