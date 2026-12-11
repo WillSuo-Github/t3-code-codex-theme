@@ -6,8 +6,8 @@ A persistent official theme + Custom CSS for **T3 Code** (survives app updates i
 - **Soft blush-pink user message bubble**:
   - Light mode: `#fceaf2` background, `#3d1f2b` text, `#e7d7de` inline code pill.
   - Dark mode: `#341e29` background, `#fceaf2` text, `#4a2c3b` inline code pill.
-- **Codex-style multi-line sidebar**:
-  - Clean `10px` rounded multi-line cards with subtle separation.
+- **Codex-style 2-line sidebar**:
+  - Compact `10px` rounded 2-line cards (`~54px` tall): Line 1 shows `projectIcon + title + status/time`, Line 2 shows a flush-left `env/project/branch` path breadcrumb (e.g., `aws-mac-dev/t3-theme/main`) + `subagents` / `pullRequest` badges.
   - **Working** section pinned & sticky at the top with a 3×3 neural compute matrix loader placed after the `Working` status text (replaces the static dashed circle, stays visible while scrolling, stacks up to 3 active cards cleanly, no top-edge clipping).
   - **Waiting** status pairs with Working using a matching 3×3 standby matrix (dim neutral frame + warm amber middle-row pulse) placed after the `Waiting` text.
   - **Remote machine icons** replace the default machine icon on all non-local threads with a Codex-style **remote laptop + dotted network** icon colored deterministically per machine (`0`–`f` UUID prefix palette), while the local machine stays muted gray.
@@ -33,10 +33,19 @@ Send this link to any coding agent running inside T3 Code on another machine:
    - `themeId`: `"codex-style"`
    - `theme`: the parsed JSON object from `codex-style.json`
    *(Alternatively, save `codex-style.json` into `~/.t3/userdata/themes/codex-style.json` and switch to `"codex-style"` in Settings → Appearance.)*
-4. For the exact multi-line card & sticky Working section behavior, make sure these settings are enabled in T3 Code (defaults in Nightly):
+4. For the exact 2-line `env/project/branch` card & sticky Working section behavior, make sure these settings are configured in `~/.t3/userdata/client-settings.json` (or Settings → Appearance → Sidebar row layout):
    - `boringSidebarEnabled`: `false`
    - `sidebarWorkingShelfEnabled`: `true`
-   - `sidebarRowLayout`: 3-line layout (`top`, `middle`, `bottom`, keeping `["middle", "bottom"]`)
+   - `sidebarRowLayout`:
+     ```json
+     {
+       "top": ["projectIcon", "title:truncate", "spacer", "time"],
+       "middle": [],
+       "bottom": ["environment:wide", "projectName", "branch:wide", "spacer", "subagents", "pullRequest"],
+       "hidden": ["terminals", "issues", "agents"],
+       "keep": []
+     }
+     ```
 
 ---
 

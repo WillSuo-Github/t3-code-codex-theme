@@ -154,6 +154,38 @@
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 11.4V5.2C5.5 4.26 6.26 3.5 7.2 3.5H16.8C17.74 3.5 18.5 4.26 18.5 5.2V11.4' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='3.4' y='11.2' width='17.2' height='3.3' rx='1.65' fill='none' stroke='black' stroke-width='2.1'/%3E%3Ccircle cx='12' cy='18.1' r='1.15' fill='black'/%3E%3Ccircle cx='4.4' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='8.2' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='12' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='15.8' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='19.6' cy='21.4' r='1.15' fill='black'/%3E%3C/svg%3E") !important;
 }
 
+/* 0.9 Compact 2-Line Path Breadcrumb (aws-mac-dev/t3-theme/main) on Line 2 */
+[data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5 {
+  margin-top: 3px !important;
+}
+[data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5 > span.flex.items-center.text-secondary-label:has(> svg.size-3\.5 + span.truncate) {
+  gap: 4px !important;
+}
+[data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5 > span.flex.items-center.text-secondary-label:has(> svg.size-3\.5 + span.truncate) + span.truncate.font-normal.text-secondary-label {
+  margin-left: -4px !important;
+}
+[data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5 > span.flex.items-center.text-secondary-label:has(> svg.size-3\.5 + span.truncate) + span.truncate.font-normal.text-secondary-label::before {
+  content: "/";
+  opacity: 0.42;
+  margin-right: 2px;
+  font-weight: 400;
+}
+[data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5 > span.text-secondary-label + span.flex.items-center.text-secondary-label:has(> span.flex.min-w-0) {
+  margin-left: -4px !important;
+  gap: 2px !important;
+}
+[data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5 > span.text-secondary-label + span.flex.items-center.text-secondary-label:has(> span.flex.min-w-0)::before {
+  content: "/";
+  opacity: 0.42;
+  flex-shrink: 0;
+  font-weight: 400;
+}
+[data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5 > span.flex.items-center.text-secondary-label:has(> span.flex.min-w-0) > span.flex.min-w-0 {
+  font-family: var(--font-mono, ui-monospace, monospace) !important;
+  font-size: 11px !important;
+  opacity: 0.88 !important;
+}
+
 /* 1. Sidebar list layout: eliminate 1px flex gap so sticky items mask cleanly */
 [data-slot="sidebar"] [data-slot="sidebar-group"] > ul[role="presentation"] {
   gap: 0 !important;
@@ -184,21 +216,21 @@
   padding: 2px 2px 5px 2px !important;
 }
 
-/* Stack up to 3 sticky working cards cleanly without overlapping */
+/* Stack up to 3 sticky working cards cleanly without overlapping (2-line 54px cards) */
 [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(1 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
   top: 2rem !important;
   z-index: 34 !important;
 }
 [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(2 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
-  top: calc(2rem + 5.4375rem) !important;
+  top: calc(2rem + 3.8125rem) !important;
   z-index: 33 !important;
 }
 [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(3 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
-  top: calc(2rem + 10.875rem) !important;
+  top: calc(2rem + 7.625rem) !important;
   z-index: 32 !important;
 }
 [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(n+4 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
-  top: calc(2rem + 10.875rem) !important;
+  top: calc(2rem + 7.625rem) !important;
   z-index: 31 !important;
 }
 
@@ -208,10 +240,10 @@
   padding-top: 4px !important;
 }
 [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-working-header"])) > li[data-thread-item]:nth-child(2 of :has([class*="sidebar-status-slot"] .text-info-foreground)) {
-  top: 5.5625rem !important;
+  top: 3.9375rem !important;
 }
 [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-working-header"])) > li[data-thread-item]:nth-child(n+3 of :has([class*="sidebar-status-slot"] .text-info-foreground)) {
-  top: 11rem !important;
+  top: 7.75rem !important;
 }
 
 /* Clean breathing room under the last sticky working item (no divider line) */
