@@ -2,7 +2,7 @@
    Codex App Theme & Multi-line Sidebar for T3 Code
    - Palette:  Exact Codex preset (#ffffff / #f9f9f9 light, #181818 / #121212 dark, #339cff accent)
    - User msg: Soft blush-pink bubble (#fceaf2 / #3d1f2b / #e7d7de code pill)
-   - Sections: Sticky Working -> Pinned -> Drafts -> Threads -> Snoozed -> Settled
+   - Sections: Sticky Working -> Pinned -> Needs Attention -> Drafts -> Threads -> Snoozed -> Settled
    - Rows:     Codex clean rounded multi-line cards
    - Selected: Codex quiet neutral filled row (no harsh border)
    - Working:  Codex calm muted/neutral spinner feel, pinned at top
@@ -191,7 +191,7 @@
   gap: 0 !important;
 }
 
-/* 2. Section ordering: Working (sticky) -> Pinned -> Drafts -> Threads -> Snoozed -> Settled */
+/* 2. Section ordering: Working (sticky) -> Pinned -> Needs Attention -> Drafts -> Threads -> Snoozed -> Settled */
 [data-slot="sidebar"] li[data-testid="sidebar-working-header"] {
   order: -40 !important;
   margin-top: 0 !important;
@@ -285,12 +285,33 @@
   order: -33 !important;
 }
 
-/* Draft sessions & threads with unsent drafts right below Pinned */
+/* Needs Attention (Done / Input / Approval / Request / Failed / Limited / Woke) between Pinned & Drafts/Threads */
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground)):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:snoozed"])):not(:has([data-sidebar-parent="shelf:settled"])) {
+  order: -30 !important;
+}
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(1 of li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground)):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:snoozed"])):not(:has([data-sidebar-parent="shelf:settled"])))::before {
+  content: "Needs Attention";
+  display: flex;
+  align-items: center;
+  height: 1.85rem;
+  margin-top: 8px;
+  margin-bottom: 3px;
+  padding: 2px 8px 3px 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: rgba(255, 255, 255, 0.90);
+}
+:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(1 of li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground)):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:snoozed"])):not(:has([data-sidebar-parent="shelf:settled"])))::before {
+  color: rgba(26, 28, 31, 0.88);
+}
+
+/* Draft sessions & threads with unsent drafts right below Needs Attention */
 [data-slot="sidebar"] li:has(> [data-testid="sidebar-draft-row"]) {
   order: -25 !important;
   padding: 2px 2px 5px 2px !important;
 }
-[data-slot="sidebar"] li[data-thread-item]:has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])) {
+[data-slot="sidebar"] li[data-thread-item]:has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, .text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground))):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])) {
   order: -24 !important;
   padding: 2px 2px 5px 2px !important;
 }
@@ -302,42 +323,41 @@
 }
 
 /* Bold section label above Drafts */
-[data-slot="sidebar"] ul[role="presentation"] > li:nth-child(1 of :has(> [data-testid="sidebar-draft-row"]), :has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])))::before {
+[data-slot="sidebar"] ul[role="presentation"] > li:nth-child(1 of :has(> [data-testid="sidebar-draft-row"]), li[data-thread-item]:has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, .text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground))):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])))::before {
   content: "Drafts";
   display: flex;
   align-items: center;
   height: 1.85rem;
   margin-top: 8px;
+  margin-bottom: 3px;
   padding: 2px 8px 3px 8px;
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.015em;
   color: rgba(255, 255, 255, 0.90);
 }
-:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"] > li:nth-child(1 of :has(> [data-testid="sidebar-draft-row"]), :has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])))::before {
+:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"] > li:nth-child(1 of :has(> [data-testid="sidebar-draft-row"]), li[data-thread-item]:has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, .text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground))):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])))::before {
   color: rgba(26, 28, 31, 0.88);
 }
 
-/* Bold section label before Active threads (always visible when active threads exist, even when nothing is Working) */
+/* Bold section label before regular Active threads (auto-hides if all active threads are in Needs Attention / Drafts) */
 [data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-active-placeholder"] {
   order: -10 !important;
 }
-[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-testid="sidebar-active-placeholder"]:not(:has(> div)):has(+ li[data-thread-item]) {
-  height: 1.85rem !important;
-  margin: 10px 2px 3px 2px !important;
-  display: flex !important;
-  align-items: center !important;
-}
-[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-testid="sidebar-active-placeholder"]:not(:has(> div)):has(+ li[data-thread-item])::before {
+[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-thread-item]:nth-child(1 of li[data-thread-item]:not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([data-sidebar-parent="shelf:snoozed"])):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, .text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground))):not(:has([data-testid^="sidebar-draft-indicator-"])))::before {
   content: "Threads";
-  flex-shrink: 0;
-  padding-inline: 8px 8px;
+  display: flex;
+  align-items: center;
+  height: 1.85rem;
+  margin-top: 10px;
+  margin-bottom: 3px;
+  padding: 2px 8px 3px 8px;
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.015em;
   color: rgba(255, 255, 255, 0.90);
 }
-:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-testid="sidebar-active-placeholder"]:not(:has(> div)):has(+ li[data-thread-item])::before {
+:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-thread-item]:nth-child(1 of li[data-thread-item]:not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([data-sidebar-parent="shelf:snoozed"])):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, .text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground))):not(:has([data-testid^="sidebar-draft-indicator-"])))::before {
   color: rgba(26, 28, 31, 0.88);
 }
 
@@ -511,6 +531,110 @@
   background: color-mix(in oklab, #339cff 14%, #ffffff) !important;
 }
 
+/* INPUT / APPROVAL / FAILED / REQUEST — Matching subtle Codex pills & calm tinted cards */
+[data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-indigo-600) {
+  background: color-mix(in oklab, #818cf8 8%, #181818) !important;
+  border-color: color-mix(in oklab, #818cf8 26%, transparent) !important;
+}
+[data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-indigo-600):hover {
+  background: color-mix(in oklab, #818cf8 12%, #181818) !important;
+  border-color: color-mix(in oklab, #818cf8 36%, transparent) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-indigo-600) {
+  background: color-mix(in oklab, #6366f1 6%, #ffffff) !important;
+  border-color: color-mix(in oklab, #6366f1 24%, transparent) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-indigo-600):hover {
+  background: color-mix(in oklab, #6366f1 10%, #ffffff) !important;
+  border-color: color-mix(in oklab, #6366f1 34%, transparent) !important;
+}
+[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-indigo-600 {
+  color: #a5b4fc !important;
+  background: color-mix(in oklab, #818cf8 16%, transparent) !important;
+  border-radius: 9999px !important;
+  padding: 0 7px !important;
+  height: 18px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-indigo-600 {
+  color: #4f46e5 !important;
+  background: color-mix(in oklab, #6366f1 13%, #ffffff) !important;
+}
+
+[data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-warning-foreground) {
+  background: color-mix(in oklab, #f59e0b 8%, #181818) !important;
+  border-color: color-mix(in oklab, #f59e0b 26%, transparent) !important;
+}
+[data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-warning-foreground):hover {
+  background: color-mix(in oklab, #f59e0b 12%, #181818) !important;
+  border-color: color-mix(in oklab, #f59e0b 36%, transparent) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-warning-foreground) {
+  background: color-mix(in oklab, #d97706 6%, #ffffff) !important;
+  border-color: color-mix(in oklab, #d97706 24%, transparent) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-warning-foreground):hover {
+  background: color-mix(in oklab, #d97706 10%, #ffffff) !important;
+  border-color: color-mix(in oklab, #d97706 34%, transparent) !important;
+}
+[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-warning-foreground {
+  color: #fbbf24 !important;
+  background: color-mix(in oklab, #f59e0b 15%, transparent) !important;
+  border-radius: 9999px !important;
+  padding: 0 7px !important;
+  height: 18px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-warning-foreground {
+  color: #b45309 !important;
+  background: color-mix(in oklab, #f59e0b 15%, #ffffff) !important;
+}
+
+[data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-error-foreground) {
+  background: color-mix(in oklab, #ef4444 8%, #181818) !important;
+  border-color: color-mix(in oklab, #ef4444 26%, transparent) !important;
+}
+[data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-error-foreground):hover {
+  background: color-mix(in oklab, #ef4444 12%, #181818) !important;
+  border-color: color-mix(in oklab, #ef4444 36%, transparent) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-error-foreground) {
+  background: color-mix(in oklab, #dc2626 6%, #ffffff) !important;
+  border-color: color-mix(in oklab, #dc2626 24%, transparent) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-error-foreground):hover {
+  background: color-mix(in oklab, #dc2626 10%, #ffffff) !important;
+  border-color: color-mix(in oklab, #dc2626 34%, transparent) !important;
+}
+[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-error-foreground {
+  color: #f87171 !important;
+  background: color-mix(in oklab, #ef4444 15%, transparent) !important;
+  border-radius: 9999px !important;
+  padding: 0 7px !important;
+  height: 18px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-error-foreground {
+  color: #dc2626 !important;
+  background: color-mix(in oklab, #ef4444 13%, #ffffff) !important;
+}
+
+[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-guest-foreground {
+  border-radius: 9999px !important;
+  padding: 0 7px !important;
+  height: 18px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  background: color-mix(in oklab, currentColor 14%, transparent) !important;
+}
+
 /* SELECTED / ACTIVE — Codex quiet neutral filled surface */
 [data-slot="sidebar"] [data-testid="sidebar-row-card"][aria-current="page"],
 [data-slot="sidebar"] [data-testid="sidebar-draft-row"][aria-current="page"],
@@ -529,7 +653,7 @@
   box-shadow: none !important;
 }
 
-/* Selected + DONE: Codex selected fill with subtle #339cff border accent */
+/* Selected + DONE / INPUT / APPROVAL / FAILED */
 [data-slot="sidebar"] [data-thread-item] [data-sidebar-row][aria-current="page"]:has(.text-success-foreground) {
   background: color-mix(in oklab, #339cff 14%, #272727) !important;
   border-color: color-mix(in oklab, #339cff 45%, transparent) !important;
@@ -537,6 +661,30 @@
 :root:not(.dark) [data-slot="sidebar"] [data-thread-item] [data-sidebar-row][aria-current="page"]:has(.text-success-foreground) {
   background: color-mix(in oklab, #339cff 11%, #ebebeb) !important;
   border-color: color-mix(in oklab, #339cff 40%, transparent) !important;
+}
+[data-slot="sidebar"] [data-thread-item] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] .text-indigo-600) {
+  background: color-mix(in oklab, #818cf8 13%, #272727) !important;
+  border-color: color-mix(in oklab, #818cf8 42%, transparent) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] .text-indigo-600) {
+  background: color-mix(in oklab, #6366f1 10%, #ebebeb) !important;
+  border-color: color-mix(in oklab, #6366f1 36%, transparent) !important;
+}
+[data-slot="sidebar"] [data-thread-item] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] .text-warning-foreground) {
+  background: color-mix(in oklab, #f59e0b 13%, #272727) !important;
+  border-color: color-mix(in oklab, #f59e0b 42%, transparent) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] .text-warning-foreground) {
+  background: color-mix(in oklab, #d97706 10%, #ebebeb) !important;
+  border-color: color-mix(in oklab, #d97706 36%, transparent) !important;
+}
+[data-slot="sidebar"] [data-thread-item] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] .text-error-foreground) {
+  background: color-mix(in oklab, #ef4444 13%, #272727) !important;
+  border-color: color-mix(in oklab, #ef4444 42%, transparent) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] .text-error-foreground) {
+  background: color-mix(in oklab, #dc2626 10%, #ebebeb) !important;
+  border-color: color-mix(in oklab, #dc2626 36%, transparent) !important;
 }
 
 /* Selected + WORKING */

@@ -11,7 +11,7 @@ A persistent official theme + Custom CSS for **T3 Code** (survives app updates i
   - **Working** section pinned & sticky at the top with a 3×3 neural compute matrix loader placed after the `Working` status text (replaces the static dashed circle, stays visible while scrolling, stacks up to 3 active cards cleanly, no top-edge clipping).
   - **Waiting** status pairs with Working using a matching 3×3 standby matrix (dim neutral frame + warm amber middle-row pulse) placed after the `Waiting` text.
   - **Remote machine icons** replace the default machine icon on all non-local threads with a Codex-style **remote laptop + dotted network** icon colored deterministically per machine (`0`–`f` UUID prefix palette), while the local machine stays muted gray.
-  - Clear persistent section headers in order: **Working → Pinned → Drafts → Threads → Snoozed → Settled** (`Pinned` and `Threads` headers remain visible even when no tasks are working).
+  - Clear persistent section headers in order: **Working → Pinned → Needs Attention → Drafts → Threads → Snoozed → Settled** (`Needs Attention` automatically surfaces unread `Done`, `Input`, `Approval`, `Request`, `Failed`, `Limited`, and `Woke` threads right between `Pinned` and `Threads`, and `Pinned` / `Threads` headers remain visible even when no tasks are working).
   - **Drafts** cards feature subtle dashed borders.
   - **Selected** state uses Codex's calm neutral fill (`#ebebeb` light / `#272727` dark).
   - **Done** state uses Codex's `#339cff` blue accent tint and pill badge.
