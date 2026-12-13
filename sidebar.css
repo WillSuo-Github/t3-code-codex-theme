@@ -210,9 +210,9 @@
   background: var(--sidebar) !important;
 }
 
-/* Working rows sticky right below header */
+/* Working & Waiting (background subagent) rows sticky right below header */
 [data-slot="sidebar"] li[data-thread-item]:has([data-sidebar-parent="shelf:working"]),
-[data-slot="sidebar"] li[data-thread-item]:has([class*="sidebar-status-slot"] .text-info-foreground):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])) {
+[data-slot="sidebar"] li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])) {
   order: -39 !important;
   position: sticky !important;
   top: 2rem !important;
@@ -222,80 +222,83 @@
   padding: 2px 2px 5px 2px !important;
 }
 
-/* Stack up to 3 sticky working cards cleanly without overlapping (2-line 54px cards) */
-[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(1 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
+/* Stack up to 3 sticky working/waiting cards cleanly without overlapping (2-line 54px cards) */
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(1 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
   top: 2rem !important;
   z-index: 34 !important;
 }
-[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(2 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(2 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
   top: calc(2rem + 3.8125rem) !important;
   z-index: 33 !important;
 }
-[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(3 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(3 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
   top: calc(2rem + 7.625rem) !important;
   z-index: 32 !important;
 }
-[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(n+4 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(n+4 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
   top: calc(2rem + 7.625rem) !important;
   z-index: 31 !important;
 }
 
-/* If working shelf header is absent, stick working cards starting at top: 0 */
-[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-working-header"])) > li[data-thread-item]:nth-child(1 of :has([class*="sidebar-status-slot"] .text-info-foreground)) {
+/* If native Working shelf header is absent (e.g. only Waiting or Pinned-Working threads), render sticky Working header on card #1 */
+[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-working-header"])) > li[data-thread-item]:nth-child(1 of li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
   top: 0 !important;
-  padding-top: 4px !important;
 }
-[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-working-header"])) > li[data-thread-item]:nth-child(2 of :has([class*="sidebar-status-slot"] .text-info-foreground)) {
-  top: 3.9375rem !important;
-}
-[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-working-header"])) > li[data-thread-item]:nth-child(n+3 of :has([class*="sidebar-status-slot"] .text-info-foreground)) {
-  top: 7.75rem !important;
-}
-
-/* Clean breathing room under the last sticky working item (no divider line) */
-[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-last-child(1 of :has([data-sidebar-parent="shelf:working"]), :has([class*="sidebar-status-slot"] .text-info-foreground)) {
-  padding-bottom: 6px !important;
-  margin-bottom: 4px !important;
-  border-bottom: none !important;
-}
-
-/* Pinned section right below Working (always visible when pinned threads exist) */
-[data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"] {
-  order: -35 !important;
-}
-[data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item]) {
-  height: 1.85rem !important;
-  margin: 4px 2px 3px 2px !important;
-  display: flex !important;
-  align-items: center !important;
-}
-[data-slot="sidebar"] ul[role="presentation"]:has(> li[data-testid="sidebar-working-header"]) > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item]) {
-  margin-top: 8px !important;
-}
-[data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item])::before {
-  content: "Pinned";
-  flex-shrink: 0;
-  padding-inline: 8px 8px;
+[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-working-header"])) > li[data-thread-item]:nth-child(1 of li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])))::before {
+  content: "Working";
+  display: flex;
+  align-items: center;
+  height: 1.85rem;
+  margin-bottom: 3px;
+  padding: 2px 8px 3px 8px;
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.015em;
   color: rgba(255, 255, 255, 0.90);
 }
-:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"]:not(:has(> .sidebar-drag-boundary-label)):has(+ li[data-thread-item])::before {
+:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-working-header"])) > li[data-thread-item]:nth-child(1 of li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])))::before {
   color: rgba(26, 28, 31, 0.88);
 }
-[data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"] ~ li[data-thread-item]:has(~ li[data-testid="sidebar-pinned-divider"]):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)) {
+
+/* Clean breathing room under the last sticky working/waiting item (no divider line) */
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-last-child(1 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
+  padding-bottom: 6px !important;
+  margin-bottom: 4px !important;
+  border-bottom: none !important;
+}
+
+/* Pinned section right below Working (auto-hides if all pinned threads are currently Working/Waiting) */
+[data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"] {
+  order: -35 !important;
+}
+[data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-header"] ~ li[data-thread-item]:has(~ li[data-testid="sidebar-pinned-divider"]):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed))) {
   order: -34 !important;
+}
+[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-header"] > .sidebar-drag-boundary-label)) > li[data-thread-item]:nth-child(1 of li[data-thread-item]:has(~ li[data-testid="sidebar-pinned-divider"]):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed))))::before {
+  content: "Pinned";
+  display: flex;
+  align-items: center;
+  height: 1.85rem;
+  margin-top: 6px;
+  margin-bottom: 3px;
+  padding: 2px 8px 3px 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: rgba(255, 255, 255, 0.90);
+}
+:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-header"] > .sidebar-drag-boundary-label)) > li[data-thread-item]:nth-child(1 of li[data-thread-item]:has(~ li[data-testid="sidebar-pinned-divider"]):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed))))::before {
+  color: rgba(26, 28, 31, 0.88);
 }
 [data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-pinned-divider"] {
   order: -33 !important;
 }
 
 /* Needs Attention (Done / Input / Approval / Request / Failed / Limited / Woke) between Pinned & Drafts/Threads */
-[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground)):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:snoozed"])):not(:has([data-sidebar-parent="shelf:settled"])) {
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground)):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed))):not(:has([data-sidebar-parent="shelf:snoozed"])):not(:has([data-sidebar-parent="shelf:settled"])) {
   order: -30 !important;
 }
-[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(1 of li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground)):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:snoozed"])):not(:has([data-sidebar-parent="shelf:settled"])))::before {
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(1 of li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground)):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed))):not(:has([data-sidebar-parent="shelf:snoozed"])):not(:has([data-sidebar-parent="shelf:settled"])))::before {
   content: "Needs Attention";
   display: flex;
   align-items: center;
@@ -308,7 +311,7 @@
   letter-spacing: 0.015em;
   color: rgba(255, 255, 255, 0.90);
 }
-:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(1 of li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground)):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] .text-info-foreground)):not(:has([data-sidebar-parent="shelf:snoozed"])):not(:has([data-sidebar-parent="shelf:settled"])))::before {
+:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(1 of li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground)):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed))):not(:has([data-sidebar-parent="shelf:snoozed"])):not(:has([data-sidebar-parent="shelf:settled"])))::before {
   color: rgba(26, 28, 31, 0.88);
 }
 
@@ -317,7 +320,7 @@
   order: -25 !important;
   padding: 2px 2px 5px 2px !important;
 }
-[data-slot="sidebar"] li[data-thread-item]:has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, .text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground))):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])) {
+[data-slot="sidebar"] li[data-thread-item]:has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed, .text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground))):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])) {
   order: -24 !important;
   padding: 2px 2px 5px 2px !important;
 }
@@ -329,7 +332,7 @@
 }
 
 /* Bold section label above Drafts */
-[data-slot="sidebar"] ul[role="presentation"] > li:nth-child(1 of :has(> [data-testid="sidebar-draft-row"]), li[data-thread-item]:has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, .text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground))):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])))::before {
+[data-slot="sidebar"] ul[role="presentation"] > li:nth-child(1 of :has(> [data-testid="sidebar-draft-row"]), li[data-thread-item]:has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed, .text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground))):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])))::before {
   content: "Drafts";
   display: flex;
   align-items: center;
@@ -342,15 +345,15 @@
   letter-spacing: 0.015em;
   color: rgba(255, 255, 255, 0.90);
 }
-:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"] > li:nth-child(1 of :has(> [data-testid="sidebar-draft-row"]), li[data-thread-item]:has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, .text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground))):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])))::before {
+:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"] > li:nth-child(1 of :has(> [data-testid="sidebar-draft-row"]), li[data-thread-item]:has([data-testid^="sidebar-draft-indicator-"]):not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed, .text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground))):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])))::before {
   color: rgba(26, 28, 31, 0.88);
 }
 
-/* Bold section label before regular Active threads (auto-hides if all active threads are in Needs Attention / Drafts) */
+/* Bold section label before regular Active threads (auto-hides if all active threads are in Working / Needs Attention / Drafts) */
 [data-slot="sidebar"] ul[role="presentation"] > li[data-testid="sidebar-active-placeholder"] {
   order: -10 !important;
 }
-[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-thread-item]:nth-child(1 of li[data-thread-item]:not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([data-sidebar-parent="shelf:snoozed"])):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, .text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground))):not(:has([data-testid^="sidebar-draft-indicator-"])))::before {
+[data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-thread-item]:nth-child(1 of li[data-thread-item]:not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([data-sidebar-parent="shelf:snoozed"])):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed, .text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground))):not(:has([data-testid^="sidebar-draft-indicator-"])))::before {
   content: "Threads";
   display: flex;
   align-items: center;
@@ -363,7 +366,7 @@
   letter-spacing: 0.015em;
   color: rgba(255, 255, 255, 0.90);
 }
-:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-thread-item]:nth-child(1 of li[data-thread-item]:not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([data-sidebar-parent="shelf:snoozed"])):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, .text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground))):not(:has([data-testid^="sidebar-draft-indicator-"])))::before {
+:root:not(.dark) [data-slot="sidebar"] ul[role="presentation"]:not(:has(> li[data-testid="sidebar-pinned-divider"] > .sidebar-drag-boundary-label)) > li[data-thread-item]:nth-child(1 of li[data-thread-item]:not(:has(~ li[data-testid="sidebar-pinned-divider"])):not(:has([data-sidebar-parent="shelf:working"])):not(:has([data-sidebar-parent="shelf:snoozed"])):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed, .text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-guest-foreground, .text-error-foreground))):not(:has([data-testid^="sidebar-draft-indicator-"])))::before {
   color: rgba(26, 28, 31, 0.88);
 }
 
@@ -486,15 +489,15 @@
    4. Codex-Faithful Row States (Working / Draft / Done / Selected)
    ========================================================================== */
 
-/* WORKING — Codex calm neutral look (quiet spinner, subtle crisp card) */
+/* WORKING / WAITING — Codex calm neutral look (quiet spinner, subtle crisp card) */
 [data-slot="sidebar"] [data-sidebar-row][data-sidebar-parent="shelf:working"],
-[data-slot="sidebar"] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-info-foreground) {
+[data-slot="sidebar"] [data-sidebar-row]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)) {
   background: #1a1a1a !important;
   border-color: rgba(255, 255, 255, 0.10) !important;
   opacity: 1 !important;
 }
 :root:not(.dark) [data-slot="sidebar"] [data-sidebar-row][data-sidebar-parent="shelf:working"],
-:root:not(.dark) [data-slot="sidebar"] [data-sidebar-row]:has([class*="sidebar-status-slot"] .text-info-foreground) {
+:root:not(.dark) [data-slot="sidebar"] [data-sidebar-row]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)) {
   background: #ffffff !important;
   border-color: rgba(13, 13, 13, 0.10) !important;
 }
@@ -595,7 +598,7 @@
 [data-slot="sidebar"] [data-testid="sidebar-draft-row"][aria-current="page"],
 [data-slot="sidebar"] [data-testid="sidebar-row-slim"][aria-current="page"],
 [data-slot="sidebar"] [data-sidebar-row][aria-current="page"][data-sidebar-parent="shelf:working"],
-[data-slot="sidebar"] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] .text-info-foreground) {
+[data-slot="sidebar"] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)) {
   background: color-mix(in oklab, #339cff 18%, #1c1c1c) !important;
   border-color: color-mix(in oklab, #339cff 50%, transparent) !important;
   border-style: solid !important;
@@ -611,7 +614,7 @@
 :root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-draft-row"][aria-current="page"],
 :root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-slim"][aria-current="page"],
 :root:not(.dark) [data-slot="sidebar"] [data-sidebar-row][aria-current="page"][data-sidebar-parent="shelf:working"],
-:root:not(.dark) [data-slot="sidebar"] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] .text-info-foreground) {
+:root:not(.dark) [data-slot="sidebar"] [data-sidebar-row][aria-current="page"]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)) {
   background: color-mix(in oklab, #339cff 14%, #ffffff) !important;
   border-color: color-mix(in oklab, #339cff 42%, transparent) !important;
   border-style: solid !important;

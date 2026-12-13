@@ -9,7 +9,7 @@ A persistent official theme + Custom CSS for **T3 Code** (survives app updates i
 - **Codex-style 2-line sidebar**:
   - Compact `10px` rounded 2-line cards (`~54px` tall): Line 1 shows clean flush-left `title + status/time` (redundant project monogram hidden), Line 2 shows a flush-left `env/project/branch` path breadcrumb (e.g., `aws-mac-dev/t3-theme/main`) + `subagents` / `pullRequest` badges.
   - **Working** section pinned & sticky at the top with a 3×3 neural compute matrix loader placed after the `Working` status text (replaces the static dashed circle, stays visible while scrolling, stacks up to 3 active cards cleanly, no top-edge clipping).
-  - **Waiting** status pairs with Working using a matching 3×3 standby matrix (dim neutral frame + warm amber middle-row pulse) placed after the `Waiting` text.
+  - **Waiting** status (e.g., background subagent running) is automatically surfaced into the top sticky **Working** section alongside active tasks, with a matching 3×3 standby matrix (dim neutral frame + warm amber middle-row pulse) placed after the `Waiting` text.
   - **Remote machine icons** replace the default machine icon on all non-local threads with a Codex-style **remote laptop + dotted network** icon colored deterministically per machine (`0`–`f` UUID prefix palette), while the local machine stays muted gray.
   - Clear persistent section headers in order: **Working → Pinned → Needs Attention → Drafts → Threads → Snoozed → Settled** (`Needs Attention` automatically surfaces unread `Done`, `Input`, `Approval`, `Request`, `Failed`, `Limited`, and `Woke` threads right between `Pinned` and `Threads`, and `Pinned` / `Threads` headers remain visible even when no tasks are working).
   - **Drafts** cards feature subtle dashed borders.
