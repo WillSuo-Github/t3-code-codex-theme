@@ -7,10 +7,10 @@ A persistent official theme + Custom CSS for **T3 Code** (survives app updates i
   - Light mode: `#fceaf2` background, `#3d1f2b` text, `#e7d7de` inline code pill.
   - Dark mode: `#341e29` background, `#fceaf2` text, `#4a2c3b` inline code pill.
 - **Codex-style 2-line sidebar**:
-  - Compact `10px` rounded 2-line cards (`~54px` tall): Line 1 shows clean flush-left `title + status/time` (redundant project monogram hidden), Line 2 shows a flush-left `env/project/branch` path breadcrumb (e.g., `aws-mac-dev/t3-theme/main`) + `subagents` / `pullRequest` badges.
+  - Compact `10px` rounded 2-line cards (`~54px` tall): Line 1 shows clean flush-left `title + status/time` (redundant project monogram hidden), Line 2 shows a flush-left path breadcrumb (`project/branch` on the local machine; `env/project/branch` on remote machines, e.g., `aws-mac-dev/t3-theme/main`) + `subagents` / `pullRequest` badges.
   - **Working** section pinned & sticky at the top with a 3×3 neural compute matrix loader placed after the `Working` status text (replaces the static dashed circle, stays visible while scrolling, stacks up to 3 active cards cleanly, no top-edge clipping).
   - **Waiting** status (e.g., background subagent running) is automatically surfaced into the top sticky **Working** section alongside active tasks, with a matching 3×3 standby matrix (dim neutral frame + warm amber middle-row pulse) placed after the `Waiting` text.
-  - **Remote machine icons** replace the default machine icon on all non-local threads with a Codex-style **remote laptop + dotted network** icon colored deterministically per machine (`0`–`f` UUID prefix palette), while the local machine stays muted gray.
+  - **Remote machine icons** replace the default machine icon on all non-local threads with a Codex-style **remote laptop + dotted network** icon colored deterministically per machine (`0`–`f` UUID prefix palette), while the local machine hides its redundant machine icon & name completely.
   - Clear persistent section headers in order: **Working → Pinned → Needs Attention → Drafts → Threads → Snoozed → Settled** (`Needs Attention` automatically surfaces unread `Done`, `Input`, `Approval`, `Request`, `Failed`, `Limited`, and `Woke` threads right between `Pinned` and `Threads`, and `Pinned` / `Threads` headers remain visible even when no tasks are working).
   - **Drafts** cards feature subtle dashed borders.
   - **Selected** state is the only row that changes card background/border — using a clear Codex `#339cff` accent-tinted surface so the active thread stands out immediately.
@@ -28,7 +28,7 @@ Send this link to any coding agent running inside T3 Code on another machine:
 
 1. Fetch the theme JSON from raw GitHub URL:
    `https://raw.githubusercontent.com/WillSuo-Github/t3-code-codex-theme/main/codex-style.json`
-2. Read the target machine's local environment UUID from `~/.t3/userdata/environment-id` (or via `t3_environment_read`) and replace the placeholder local UUID `7416ece3-df9e-480e-8213-d94d50567713` in `theme.css` with that machine's local UUID so the local machine keeps its muted icon while all linked remote machines get colored Remote Server icons.
+2. Read the target machine's local environment UUID from `~/.t3/userdata/environment-id` (or via `t3_environment_read`) and replace the placeholder local UUID `7416ece3-df9e-480e-8213-d94d50567713` in `theme.css` with that machine's local UUID so the local machine hides its redundant icon & name while all linked remote machines get colored remote icons and machine prefixes.
 3. Call T3 Code's built-in MCP tool `t3_theme_set` with:
    - `themeId`: `"codex-style"`
    - `theme`: the parsed JSON object from `codex-style.json`

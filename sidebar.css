@@ -94,9 +94,13 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='1.2' y='1.2' width='3.6' height='3.6' rx='1.1' fill='%2371717a' opacity='0.16'/%3E%3Crect x='7.2' y='1.2' width='3.6' height='3.6' rx='1.1' fill='%2371717a' opacity='0.16'/%3E%3Crect x='13.2' y='1.2' width='3.6' height='3.6' rx='1.1' fill='%2371717a' opacity='0.16'/%3E%3Crect x='1.2' y='13.2' width='3.6' height='3.6' rx='1.1' fill='%2371717a' opacity='0.16'/%3E%3Crect x='7.2' y='13.2' width='3.6' height='3.6' rx='1.1' fill='%2371717a' opacity='0.16'/%3E%3Crect x='13.2' y='13.2' width='3.6' height='3.6' rx='1.1' fill='%2371717a' opacity='0.16'/%3E%3Crect x='1.2' y='7.2' width='3.6' height='3.6' rx='1.1' fill='%23d97706' opacity='0.22'%3E%3Canimate attributeName='opacity' values='0.22;0.96;0.40;0.22' keyTimes='0;0.22;0.52;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.8s' begin='-1.80s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23f59e0b;%23b45309;%23f59e0b;%23f59e0b' keyTimes='0;0.22;0.55;1' dur='1.8s' begin='-1.80s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='7.2' y='7.2' width='3.6' height='3.6' rx='1.1' fill='%23d97706' opacity='0.22'%3E%3Canimate attributeName='opacity' values='0.22;0.96;0.40;0.22' keyTimes='0;0.22;0.52;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.8s' begin='-1.52s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23f59e0b;%23b45309;%23f59e0b;%23f59e0b' keyTimes='0;0.22;0.55;1' dur='1.8s' begin='-1.52s' repeatCount='indefinite'/%3E%3C/rect%3E%3Crect x='13.2' y='7.2' width='3.6' height='3.6' rx='1.1' fill='%23d97706' opacity='0.22'%3E%3Canimate attributeName='opacity' values='0.22;0.96;0.40;0.22' keyTimes='0;0.22;0.52;1' calcMode='spline' keySplines='0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1' dur='1.8s' begin='-1.24s' repeatCount='indefinite'/%3E%3Canimate attributeName='fill' values='%23f59e0b;%23b45309;%23f59e0b;%23f59e0b' keyTimes='0;0.22;0.55;1' dur='1.8s' begin='-1.24s' repeatCount='indefinite'/%3E%3C/rect%3E%3C/svg%3E") !important;
 }
 
-/* 0.8 Remote Machine Icon — Deterministic Fixed Color per Machine (Local stays muted)
+/* 0.8 Remote Machine Icon — Deterministic Fixed Color per Machine (Local machine icon & name hidden)
    data-thread-item starts with "<environmentId>:<threadId>".
-   Local machine UUID excluded below: 7416ece3-df9e-480e-8213-d94d50567713 */
+   Local machine UUID matched below: 7416ece3-df9e-480e-8213-d94d50567713 */
+[data-slot="sidebar"] li[data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i] span.text-secondary-label:has(> svg.size-3\.5.text-icon-muted + span.truncate),
+[data-slot="sidebar"] li[data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i] div > span[role="img"][aria-label]:not([data-testid]):not(.text-secondary-label):not(.text-xs):has(> svg.size-3\.5.text-icon-muted) {
+  display: none !important;
+}
 [data-slot="sidebar"] li[data-thread-item^="0" i] { --t3-remote-env-color: #60a5fa; }
 [data-slot="sidebar"] li[data-thread-item^="1" i] { --t3-remote-env-color: #34d399; }
 [data-slot="sidebar"] li[data-thread-item^="2" i] { --t3-remote-env-color: #a78bfa; }
@@ -154,19 +158,29 @@
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 11.4V5.2C5.5 4.26 6.26 3.5 7.2 3.5H16.8C17.74 3.5 18.5 4.26 18.5 5.2V11.4' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='3.4' y='11.2' width='17.2' height='3.3' rx='1.65' fill='none' stroke='black' stroke-width='2.1'/%3E%3Ccircle cx='12' cy='18.1' r='1.15' fill='black'/%3E%3Ccircle cx='4.4' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='8.2' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='12' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='15.8' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='19.6' cy='21.4' r='1.15' fill='black'/%3E%3C/svg%3E") !important;
 }
 
-/* 0.9 Compact 2-Line Path Breadcrumb (aws-mac-dev/t3-theme/main) on Line 2 */
-[data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5 {
+/* 0.9 Compact 2-Line Path Breadcrumb (remote: env/project/branch; local: project/branch) on Line 2 */
+[data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5,
+[data-slot="sidebar"] [data-testid="sidebar-draft-row"] div.mt-0\.5 {
   margin-top: 3px !important;
+}
+/* Soften Line 2 metadata text & muted icons to reduce visual noise under the title */
+[data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5 :is(.text-secondary-label, .text-muted-foreground, .text-icon-muted),
+[data-slot="sidebar"] [data-testid="sidebar-draft-row"] div.mt-0\.5 :is(.text-secondary-label, .text-muted-foreground, .text-icon-muted) {
+  color: rgba(255, 255, 255, 0.40) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5 :is(.text-secondary-label, .text-muted-foreground, .text-icon-muted),
+:root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-draft-row"] div.mt-0\.5 :is(.text-secondary-label, .text-muted-foreground, .text-icon-muted) {
+  color: rgba(26, 28, 31, 0.42) !important;
 }
 [data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5 > span.flex.items-center.text-secondary-label:has(> svg.size-3\.5 + span.truncate) {
   gap: 4px !important;
 }
-[data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5 > span.flex.items-center.text-secondary-label:has(> svg.size-3\.5 + span.truncate) + span.truncate.font-normal.text-secondary-label {
+[data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) [data-testid="sidebar-row-card"] div.mt-0\.5 > span.flex.items-center.text-secondary-label:has(> svg.size-3\.5 + span.truncate) + span.truncate.font-normal.text-secondary-label {
   margin-left: -4px !important;
 }
-[data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5 > span.flex.items-center.text-secondary-label:has(> svg.size-3\.5 + span.truncate) + span.truncate.font-normal.text-secondary-label::before {
+[data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) [data-testid="sidebar-row-card"] div.mt-0\.5 > span.flex.items-center.text-secondary-label:has(> svg.size-3\.5 + span.truncate) + span.truncate.font-normal.text-secondary-label::before {
   content: "/";
-  opacity: 0.42;
+  opacity: 0.55;
   margin-right: 2px;
   font-weight: 400;
 }
@@ -176,14 +190,20 @@
 }
 [data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5 > span.text-secondary-label + span.flex.items-center.text-secondary-label:has(> span.flex.min-w-0)::before {
   content: "/";
-  opacity: 0.42;
+  opacity: 0.55;
   flex-shrink: 0;
   font-weight: 400;
+}
+[data-slot="sidebar"] li[data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i] [data-testid="sidebar-row-card"] div.mt-0\.5 > span.flex.items-center.text-secondary-label:has(> svg.size-3\.5 + span.truncate) + span.flex.items-center.text-secondary-label:has(> span.flex.min-w-0) {
+  margin-left: 0 !important;
+}
+[data-slot="sidebar"] li[data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i] [data-testid="sidebar-row-card"] div.mt-0\.5 > span.flex.items-center.text-secondary-label:has(> svg.size-3\.5 + span.truncate) + span.flex.items-center.text-secondary-label:has(> span.flex.min-w-0)::before {
+  content: none !important;
 }
 [data-slot="sidebar"] [data-testid="sidebar-row-card"] div.mt-0\.5 > span.flex.items-center.text-secondary-label:has(> span.flex.min-w-0) > span.flex.min-w-0 {
   font-family: var(--font-mono, ui-monospace, monospace) !important;
   font-size: 11px !important;
-  opacity: 0.88 !important;
+  opacity: 0.92 !important;
 }
 
 /* 0.95 Hide redundant Project Monogram icon on Line 1 (project name is already shown in Line 2 path) */
