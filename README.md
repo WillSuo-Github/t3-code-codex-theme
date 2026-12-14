@@ -2,7 +2,8 @@
 
 A persistent official theme + Custom CSS for **T3 Code** (survives app updates in `~/.t3/userdata/themes/`), combining:
 
-- **Codex App global color palette** (Light & Dark modes): neutral monochrome surfaces (`#ffffff` / `#f9f9f9` in light, `#181818` / `#121212` in dark) with Codex's `#339cff` accent blue.
+- **Crisp Codex × Porcelain palette** (Light & Dark modes): bright pure Codex sidebar (`#f9f9f9` light / `#121212` dark) paired with pure canvas (`#ffffff` / `#181818`) and Codex's `#339cff` accent blue.
+- **Unified SF Pro Rounded + Resource Han Rounded CN typography**: Uses `"SF Pro Rounded"` (`ui-rounded`) for all non-CJK text across UI, sidebar, chat, metrics, and inline `code` pills, paired with `"Resource Han Rounded CN"` (proportional rounded Simplified Chinese, normal 1:1 spacing; falls back to `"PingFang SC"`), while preserving monospace only for multi-line code blocks and terminals.
 - **Soft blush-pink user message bubble**:
   - Light mode: `#fceaf2` background, `#3d1f2b` text, `#e7d7de` inline code pill.
   - Dark mode: `#341e29` background, `#fceaf2` text, `#4a2c3b` inline code pill.
@@ -12,9 +13,8 @@ A persistent official theme + Custom CSS for **T3 Code** (survives app updates i
   - **Waiting** status (e.g., background subagent running) is automatically surfaced into the top sticky **Working** section alongside active tasks, with a matching 3×3 standby matrix (dim neutral frame + warm amber middle-row pulse) placed after the `Waiting` text.
   - **Remote machine icons** replace the default machine icon on all non-local threads with a Codex-style **remote laptop + dotted network** icon colored deterministically per machine (`0`–`f` UUID prefix palette), while the local machine hides its redundant machine icon & name completely.
   - Clear persistent section headers in order: **Working → Pinned → Needs Attention → Drafts → Threads → Snoozed → Settled** (`Needs Attention` automatically surfaces unread `Done`, `Input`, `Approval`, `Request`, `Failed`, `Limited`, and `Woke` threads right between `Pinned` and `Threads`, and `Pinned` / `Threads` headers remain visible even when no tasks are working).
-  - **Drafts** cards feature subtle dashed borders.
-  - **Selected** state is the only row that changes card background/border — using a clear Codex `#339cff` accent-tinted surface so the active thread stands out immediately.
-  - **Done / Input / Approval / Failed** states keep the clean neutral card surface and communicate status via crisp colored pill badges (`#339cff` blue for `Done`, indigo for `Input`, amber for `Approval`, red for `Failed`) so they never compete visually with the selected card.
+  - **Tactile Apple Sequoia / Linear hierarchy**: Unselected **Pinned**, **Needs Attention**, and **Threads** rows sit borderless on the clean `#f9f9f9` / `#121212` sidebar with whisper-light hover; sticky **Working** / **Waiting** rows appear as subtle frosted cards above a whisper-thin hairline; the **Selected** row lifts cleanly off the surface as a crisp porcelain white tile (`#ffffff` with clean 1px edge & soft shadow in light; elevated `#222224` in dark — plus a delicate `#339cff` halo ring when a Working row is selected).
+  - **Refined typography & Gestalt rhythm**: Tight-tracked `13px` titles, quiet `11px` timestamps, softened Line 2 metadata, and generous top breathing room between sections.
 
 ---
 
@@ -46,6 +46,10 @@ Send this link to any coding agent running inside T3 Code on another machine:
        "keep": []
      }
      ```
+5. *(Recommended on macOS for exact rounded CJK + coding typography)* Install **Resource Han Rounded CN** (proportional rounded Chinese, normal 1:1 spacing) and **Maple Mono NF CN** (multi-line code blocks) into `~/Library/Fonts/`:
+   - `Resource Han Rounded CN`: download `RHR-CN-0.990.7z` from `https://github.com/CyanoHao/Resource-Han-Rounded/releases/latest`, extract `ResourceHanRoundedCN-*.ttf` via `tar -xf`, and copy to `~/Library/Fonts/`.
+   - `Maple Mono NF CN` *(optional, for code blocks)*: `brew install --cask font-maple-mono-nf-cn`.
+   *(SF Pro Rounded works automatically on macOS via `ui-rounded` even without installing Apple's SF Pro font pack.)*
 
 ---
 
