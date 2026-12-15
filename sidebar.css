@@ -268,6 +268,8 @@ pre code,
   background: var(--sidebar) !important;
 }
 [data-slot="sidebar"] {
+  --t3-work-head: 1.9rem;
+  --t3-work-stride: 3.82rem;
   --t3-hover-bg: rgba(255, 255, 255, 0.032);
   --t3-work-bg: rgba(255, 255, 255, 0.038);
   --t3-work-hover: rgba(255, 255, 255, 0.062);
@@ -315,29 +317,50 @@ pre code,
 [data-slot="sidebar"] li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"])) {
   order: -39 !important;
   position: sticky !important;
-  top: 1.9rem !important;
+  top: var(--t3-work-head) !important;
   z-index: 34 !important;
   content-visibility: visible !important;
   background: var(--sidebar) !important;
-  padding: 1.5px 2px 4px 2px !important;
+  padding: 1.5px 2px 3.5px 2px !important;
 }
 
-/* Stack up to 3 sticky working/waiting rows cleanly without overlapping */
+/* Stack up to 8 sticky working/waiting rows cleanly without overlapping */
 [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(1 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
-  top: 1.9rem !important;
+  top: var(--t3-work-head) !important;
   z-index: 34 !important;
 }
 [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(2 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
-  top: calc(1.9rem + 3.72rem) !important;
+  top: calc(var(--t3-work-head) + var(--t3-work-stride)) !important;
   z-index: 33 !important;
 }
 [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(3 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
-  top: calc(1.9rem + 7.44rem) !important;
+  top: calc(var(--t3-work-head) + 2 * var(--t3-work-stride)) !important;
   z-index: 32 !important;
 }
-[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(n+4 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
-  top: calc(1.9rem + 7.44rem) !important;
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(4 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
+  top: calc(var(--t3-work-head) + 3 * var(--t3-work-stride)) !important;
   z-index: 31 !important;
+}
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(5 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
+  top: calc(var(--t3-work-head) + 4 * var(--t3-work-stride)) !important;
+  z-index: 30 !important;
+}
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(6 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
+  top: calc(var(--t3-work-head) + 5 * var(--t3-work-stride)) !important;
+  z-index: 29 !important;
+}
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(7 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
+  top: calc(var(--t3-work-head) + 6 * var(--t3-work-stride)) !important;
+  z-index: 28 !important;
+}
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(8 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
+  top: calc(var(--t3-work-head) + 7 * var(--t3-work-stride)) !important;
+  z-index: 27 !important;
+}
+[data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(n+9 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
+  position: static !important;
+  top: auto !important;
+  z-index: auto !important;
 }
 
 /* If native Working shelf header is absent (e.g. only Waiting or Pinned-Working threads), render sticky Working header on card #1 */
