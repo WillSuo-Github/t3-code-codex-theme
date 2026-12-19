@@ -2,13 +2,15 @@
 
 A persistent official theme + Custom CSS for **T3 Code** (survives app updates in `~/.t3/userdata/themes/`), combining:
 
-- **Crisp Codex × Porcelain palette** (Light & Dark modes): bright pure Codex sidebar (`#f9f9f9` light / `#121212` dark) paired with pure canvas (`#ffffff` / `#181818`) and Codex's `#339cff` accent blue.
+- **Fresh Milk-White & Codex Dark palette**:
+  - Light mode: seamless unified fresh milk-white (`#fcfbf9`) across both sidebar and main canvas separated only by a whisper-thin hairline (`#eeece6`), silky warm-stone selected pill (`#f1efe9`), pure porcelain raised controls/composer (`#ffffff`), soft warm code blocks (`#f5f4f0`), and warm charcoal typography (`#1f1d1a`).
+  - Dark mode: pure Codex neutral dark (`#181818` canvas / `#121212` sidebar) with `#339cff` accent blue.
 - **Unified SF Pro Rounded + Resource Han Rounded CN typography**: Uses `"SF Pro Rounded"` (`ui-rounded`) for all non-CJK text across UI, sidebar, chat, metrics, and inline `code` pills, paired with `"Resource Han Rounded CN"` (proportional rounded Simplified Chinese, normal 1:1 spacing; falls back to `"PingFang SC"`), while preserving monospace only for multi-line code blocks and terminals.
 - **Soft blush-pink user message bubble**:
   - Light mode: `#fceaf2` background, `#3d1f2b` text, `#e7d7de` inline code pill.
   - Dark mode: `#341e29` background, `#fceaf2` text, `#4a2c3b` inline code pill.
-- **Codex-style 2-line sidebar**:
-  - Compact `10px` rounded 2-line cards (`~54px` tall): Line 1 shows clean flush-left `title + status/time` (redundant project monogram hidden), Line 2 shows a flush-left path breadcrumb (`project/branch` on the local machine; `env/project/branch` on remote machines, e.g., `aws-mac-dev/t3-theme/main`) + `subagents` / `pullRequest` badges.
+- **Codex-style single-line sidebar**:
+  - Ultra-clean `8px` rounded compact single-line rows (`30px` pill, `~31px` row-to-row pitch): flush-left `title` on the left, quiet `remote machine icon (remote only)` + `subagents (when active)` + `status/time` on the right. Local machine rows hide the redundant machine icon completely for a razor-straight left scanline.
   - **Working** section pinned & sticky at the top with a 3×3 neural compute matrix loader placed after the `Working` status text (replaces the static dashed circle, stays visible while scrolling, stacks up to 8 active cards cleanly, no top-edge clipping).
   - **Waiting** status (e.g., background subagent running) is automatically surfaced into the top sticky **Working** section alongside active tasks, with a matching 3×3 standby matrix (dim neutral frame + warm amber middle-row pulse) placed after the `Waiting` text.
   - **Remote machine icons** replace the default machine icon on all non-local threads with a Codex-style **remote laptop + dotted network** icon colored deterministically per machine (`0`–`f` UUID prefix palette), while the local machine hides its redundant machine icon & name completely.
@@ -32,20 +34,18 @@ Send this link to any coding agent running inside T3 Code on another machine:
 3. Call T3 Code's built-in MCP tool `t3_theme_set` with:
    - `themeId`: `"codex-style"`
    - `theme`: the parsed JSON object from `codex-style.json`
-   *(Alternatively, save `codex-style.json` into `~/.t3/userdata/themes/codex-style.json` and switch to `"codex-style"` in Settings → Appearance.)*
-4. For the exact 2-line `env/project/branch` card & sticky Working section behavior, make sure these settings are configured in `~/.t3/userdata/client-settings.json` (or Settings → Appearance → Sidebar row layout):
-   - `boringSidebarEnabled`: `false`
-   - `sidebarWorkingShelfEnabled`: `true`
    - `sidebarRowLayout`:
      ```json
      {
-       "top": ["title:truncate", "spacer", "time"],
+       "top": ["title:truncate", "spacer", "environment:compact", "subagents", "time"],
        "middle": [],
-       "bottom": ["environment:wide", "projectName", "branch:wide", "spacer", "subagents", "pullRequest"],
-       "hidden": ["projectIcon", "terminals", "issues", "agents"],
+       "bottom": [],
+       "hidden": ["projectIcon", "projectName", "branch:wide", "pullRequest", "terminals", "issues", "agents"],
        "keep": []
      }
      ```
+   *(Alternatively, save `codex-style.json` into `~/.t3/userdata/themes/codex-style.json` and switch to `"codex-style"` in Settings → Appearance.)*
+4. Make sure `boringSidebarEnabled` is `false` and `sidebarWorkingShelfEnabled` is `true` in Settings → General / Labs for the sticky Working section behavior.
 5. *(Recommended on macOS for exact rounded CJK + coding typography)* Install **Resource Han Rounded CN** (proportional rounded Chinese, normal 1:1 spacing) and **Maple Mono NF CN** (multi-line code blocks) into `~/Library/Fonts/`:
    - `Resource Han Rounded CN`: download `RHR-CN-0.990.7z` from `https://github.com/CyanoHao/Resource-Han-Rounded/releases/latest`, extract `ResourceHanRoundedCN-*.ttf` via `tar -xf`, and copy to `~/Library/Fonts/`.
    - `Maple Mono NF CN` *(optional, for code blocks)*: `brew install --cask font-maple-mono-nf-cn`.

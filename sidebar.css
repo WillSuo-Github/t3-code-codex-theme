@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Codex App Theme & Multi-line Sidebar for T3 Code
-   - Palette:  Crisp pure Codex sidebar (#f9f9f9 light / #121212 dark) paired with pure canvas (#ffffff / #181818) & #339cff accent
+   Codex App Theme & Compact Single-line Sidebar for T3 Code
+   - Palette:  Seamless Fresh Milk-White light (#fcfbf9 unified sidebar + canvas, #f1efe9 cashmere selected pill) & pure Codex dark (#181818 / #121212) with #339cff accent
    - User msg: Soft blush-pink bubble (#fceaf2 / #3d1f2b / #e7d7de code pill)
    - Sections: Sticky Working -> Pinned -> Needs Attention -> Drafts -> Threads -> Snoozed -> Settled
    - Rows:     Apple Sequoia / Linear tactile craft: airy borderless rows with whisper-light hover + subtle frosted Working rows
@@ -71,12 +71,12 @@ pre code,
   border-color: transparent !important;
 }
 :root:not(.dark) [data-user-message-bubble] {
-  background-color: #fceaf2 !important;
+  background-color: #f9e8ef !important;
   color: #3d1f2b !important;
   border-color: transparent !important;
 }
 :root:not(.dark) [data-user-message-bubble] code:not(pre code) {
-  background-color: #e7d7de !important;
+  background-color: #ead7df !important;
   color: #3d1f2b !important;
   border-color: transparent !important;
 }
@@ -260,8 +260,8 @@ pre code,
   --chrome: #121212 !important;
 }
 :root:not(.dark) {
-  --sidebar: #f9f9f9 !important;
-  --chrome: #f9f9f9 !important;
+  --sidebar: #fcfbf9 !important;
+  --chrome: #fcfbf9 !important;
 }
 [data-slot="sidebar"],
 [data-slot="sidebar-inner"] {
@@ -269,7 +269,7 @@ pre code,
 }
 [data-slot="sidebar"] {
   --t3-work-head: 1.9rem;
-  --t3-work-stride: 3.82rem;
+  --t3-work-stride: 2.0625rem;
   --t3-hover-bg: rgba(255, 255, 255, 0.032);
   --t3-work-bg: rgba(255, 255, 255, 0.038);
   --t3-work-hover: rgba(255, 255, 255, 0.062);
@@ -285,19 +285,19 @@ pre code,
   --t3-sel-title: #ffffff;
 }
 :root:not(.dark) [data-slot="sidebar"] {
-  --t3-hover-bg: rgba(0, 0, 0, 0.026);
-  --t3-work-bg: rgba(255, 255, 255, 0.72);
-  --t3-work-hover: rgba(255, 255, 255, 0.92);
-  --t3-work-border: rgba(0, 0, 0, 0.045);
-  --t3-work-sep: rgba(0, 0, 0, 0.055);
-  --t3-sel-bg: #ffffff;
-  --t3-sel-hover: #ffffff;
-  --t3-sel-border: rgba(0, 0, 0, 0.075);
-  --t3-sel-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 4px 12px -4px rgba(0, 0, 0, 0.065);
-  --t3-sel-work-bg: #ffffff;
-  --t3-sel-work-border: rgba(51, 156, 255, 0.34);
-  --t3-sel-work-shadow: 0 1px 3px rgba(51, 156, 255, 0.09), 0 5px 14px -5px rgba(51, 156, 255, 0.16);
-  --t3-sel-title: #111111;
+  --t3-hover-bg: rgba(40, 34, 26, 0.032);
+  --t3-work-bg: rgba(255, 255, 255, 0.88);
+  --t3-work-hover: #ffffff;
+  --t3-work-border: rgba(40, 34, 26, 0.07);
+  --t3-work-sep: rgba(40, 34, 26, 0.065);
+  --t3-sel-bg: #f1efe9;
+  --t3-sel-hover: #eceae3;
+  --t3-sel-border: transparent;
+  --t3-sel-shadow: none;
+  --t3-sel-work-bg: #f1efe9;
+  --t3-sel-work-border: rgba(51, 156, 255, 0.36);
+  --t3-sel-work-shadow: 0 1px 3px rgba(51, 156, 255, 0.08);
+  --t3-sel-title: #1a1815;
 }
 
 [data-slot="sidebar"] li[data-testid="sidebar-working-header"] {
@@ -321,10 +321,10 @@ pre code,
   z-index: 34 !important;
   content-visibility: visible !important;
   background: var(--sidebar) !important;
-  padding: 1.5px 2px 3.5px 2px !important;
+  padding: 1px 2px 2px 2px !important;
 }
 
-/* Stack up to 8 sticky working/waiting rows cleanly without overlapping */
+/* Stack up to 8 sticky working/waiting rows cleanly without overlapping (compact 30px single-line rows) */
 [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-child(1 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
   top: var(--t3-work-head) !important;
   z-index: 34 !important;
@@ -554,15 +554,28 @@ pre code,
 }
 
 /* ==========================================================================
-   3. Cool Matte Stone + Lifted Porcelain Tile (Apple Sequoia / Linear Craft)
+   3. Compact Single-Line Rhythm (~31px pitch) + Warm Alabaster Porcelain Craft
    ========================================================================== */
 [data-slot="sidebar"] li[data-thread-item] {
-  padding: 1px 2px 2px 2px !important;
+  padding: 0.5px 2px !important;
+}
+
+/* Tighten single-line card inner height to 28px (+ 2px border = 30px pill, ~31px row pitch) */
+[data-slot="sidebar"] [data-testid="sidebar-row-card"] > div.relative.z-10 {
+  height: 1.75rem !important;
+  min-height: 1.75rem !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+[data-slot="sidebar"] [data-testid="sidebar-row-card"] > div.relative.z-10 > div {
+  width: 100% !important;
 }
 
 /* Base idle row (Pinned / Needs Attention / Threads): clean, borderless, softly brightens on hover */
 [data-slot="sidebar"] [data-testid="sidebar-row-card"] {
-  border-radius: 9px !important;
+  border-radius: 8px !important;
   border: 1px solid transparent !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -595,7 +608,7 @@ pre code,
   font-size: 13px !important;
   letter-spacing: -0.01em !important;
   font-weight: 400 !important;
-  color: rgba(24, 26, 31, 0.86) !important;
+  color: rgba(31, 29, 26, 0.88) !important;
 }
 [data-slot="sidebar"] [data-testid="sidebar-row-slim"] .text-start.text-sm:not(.text-muted-foreground) {
   font-weight: 400 !important;
@@ -608,7 +621,7 @@ pre code,
 }
 :root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"] [class*="sidebar-status-slot"] > span:not(.text-info-foreground):not(.text-success-foreground):not(.text-indigo-600):not(.text-warning-foreground):not(.text-guest-foreground):not(.text-error-foreground):not(:has(svg.lucide-circle-dot-dashed)) {
   font-size: 11px !important;
-  color: rgba(24, 26, 31, 0.38) !important;
+  color: rgba(31, 29, 26, 0.42) !important;
 }
 
 /* ==========================================================================
@@ -618,7 +631,7 @@ pre code,
 /* WORKING / WAITING — Whisper-translucent frosted glass card (so Selected pure white lifts cleanly above it) */
 [data-slot="sidebar"] [data-sidebar-row][data-sidebar-parent="shelf:working"],
 [data-slot="sidebar"] [data-sidebar-row]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)) {
-  border-radius: 9px !important;
+  border-radius: 8px !important;
   background: var(--t3-work-bg) !important;
   border: 1px solid var(--t3-work-border) !important;
   box-shadow: none !important;
