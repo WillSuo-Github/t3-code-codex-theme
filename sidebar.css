@@ -383,11 +383,11 @@ pre code,
   color: rgba(24, 26, 31, 0.68);
 }
 
-/* Razor-thin hairline separating sticky Working zone from scrolled threads below */
+/* Clean breathing room under the last sticky working/waiting item (no divider line) */
 [data-slot="sidebar"] ul[role="presentation"] > li[data-thread-item]:nth-last-child(1 of li[data-thread-item]:has([data-sidebar-parent="shelf:working"]), li[data-thread-item]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)):not(:has([data-sidebar-parent="shelf:settled"])):not(:has([data-sidebar-parent="shelf:snoozed"]))) {
-  padding-bottom: 9px !important;
+  padding-bottom: 5px !important;
   margin-bottom: 2px !important;
-  border-bottom: 1px solid var(--t3-work-sep) !important;
+  border-bottom: none !important;
 }
 
 /* Pinned section right below Working (auto-hides if all pinned threads are currently Working/Waiting) */
