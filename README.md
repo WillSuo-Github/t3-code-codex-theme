@@ -2,21 +2,20 @@
 
 A persistent official theme + Custom CSS for **T3 Code** (survives app updates in `~/.t3/userdata/themes/`), combining:
 
-- **Fresh Milk-White & Codex Dark palette**:
-  - Light mode: seamless unified fresh milk-white (`#fcfbf9`) across both sidebar and main canvas separated only by a whisper-thin hairline (`#eeece6`), silky warm-stone selected pill (`#f1efe9`), pure porcelain raised controls/composer (`#ffffff`), soft warm code blocks (`#f5f4f0`), and warm charcoal typography (`#1f1d1a`).
-  - Dark mode: pure Codex neutral dark (`#181818` canvas / `#121212` sidebar) with `#339cff` accent blue.
+- **Rex App Porcelain Inset Architecture & Palette** (Light & Dark modes):
+  - Light mode: cool alabaster outer frame & borderless sidebar (`#f9f9f9`) framing a floating inset pure white workspace sheet (`#ffffff`, `14px` corners, `8px` bezel, hairline edge), sculpted floating porcelain composer card, satin `#f9f9fa` details inspector card, `#f6f7f8` code blocks, and Apple graphite typography (`#1d1d1f`).
+  - Dark mode: deep obsidian outer frame & sidebar (`#121214`) framing a lifted `#19191b` rounded workspace sheet, `#151517` details inspector card, and `#339cff` accent blue.
 - **Unified SF Pro Rounded + Resource Han Rounded CN typography**: Uses `"SF Pro Rounded"` (`ui-rounded`) for all non-CJK text across UI, sidebar, chat, metrics, and inline `code` pills, paired with `"Resource Han Rounded CN"` (proportional rounded Simplified Chinese, normal 1:1 spacing; falls back to `"PingFang SC"`), while preserving monospace only for multi-line code blocks and terminals.
 - **Soft blush-pink user message bubble**:
-  - Light mode: `#fceaf2` background, `#3d1f2b` text, `#e7d7de` inline code pill.
+  - Light mode: `#faf0f5` background, `#3d1f2b` text, `#eedde5` inline code pill.
   - Dark mode: `#341e29` background, `#fceaf2` text, `#4a2c3b` inline code pill.
-- **Codex-style single-line sidebar**:
-  - Ultra-clean `8px` rounded compact single-line rows (`30px` pill, `~31px` row-to-row pitch): flush-left `title` on the left, quiet `remote machine icon (remote only)` + `subagents (when active)` + `status/time` on the right. Local machine rows hide the redundant machine icon completely for a razor-straight left scanline.
-  - **Working** section pinned & sticky at the top with a 3×3 neural compute matrix loader placed after the `Working` status text (replaces the static dashed circle, stays visible while scrolling, stacks up to 8 active cards cleanly, no top-edge clipping).
+- **Rex-inspired compact single-line sidebar**:
+  - Compact `30px` full-stadium capsule rows (`~32px` row-to-row pitch) with generous horizontal breathing room: flush-left `title` on the left, quiet `remote machine icon (remote only)` + `subagents (when active)` + `status/time` on the right. Local machine rows hide the redundant machine icon completely for a razor-straight left scanline.
+  - **Working** section pinned & sticky at the top with a 3×3 neural compute matrix loader placed after the `Working` status text (replaces the static dashed circle, stays visible while scrolling, stacks up to 8 active rows cleanly, no divider line).
   - **Waiting** status (e.g., background subagent running) is automatically surfaced into the top sticky **Working** section alongside active tasks, with a matching 3×3 standby matrix (dim neutral frame + warm amber middle-row pulse) placed after the `Waiting` text.
-  - **Remote machine icons** replace the default machine icon on all non-local threads with a Codex-style **remote laptop + dotted network** icon colored deterministically per machine (`0`–`f` UUID prefix palette), while the local machine hides its redundant machine icon & name completely.
+  - **Remote machine icons** replace the default machine icon on all non-local threads with a Codex-style **remote laptop + dotted network** icon colored deterministically per machine (`0`–`f` UUID prefix palette, muted `0.54` opacity at rest and `0.92` on hover/selected), while the local machine hides its redundant machine icon & name completely.
   - Clear persistent section headers in order: **Working → Pinned → Needs Attention → Drafts → Threads → Snoozed → Settled** (`Needs Attention` automatically surfaces unread `Done`, `Input`, `Approval`, `Request`, `Failed`, `Limited`, and `Woke` threads right between `Pinned` and `Threads`, and `Pinned` / `Threads` headers remain visible even when no tasks are working).
-  - **Tactile Apple Sequoia / Linear hierarchy**: Unselected **Pinned**, **Needs Attention**, and **Threads** rows sit borderless on the clean `#fcfbf9` / `#121212` sidebar with whisper-light hover; sticky **Working** / **Waiting** rows appear as subtle frosted pills with clean spacing (no divider line); the **Selected** row highlights cleanly as a silky warm-stone pill (`#f1efe9` in light; elevated `#222224` in dark — plus a delicate `#339cff` halo ring when a Working row is selected).
-  - **Refined typography & Gestalt rhythm**: Tight-tracked `13px` titles, quiet `11px` timestamps, softened Line 2 metadata, and generous top breathing room between sections.
+  - **Single hero sculpted capsule & precision status dots**: Unselected rows stay quiet and borderless; unselected **Working / Waiting** rows sit as recessed satin pills so the **Selected** row stands out as the single floating specular stadium capsule (`#ffffff` with top highlight & diffused shadow in light; `#26262a` obsidian glass in dark — plus a delicate `#339cff` edge tint when a Working row is selected); `Done`, `Input`, `Approval`, `Failed`, and `Request` use crisp `6px` glowing jewel dots + `11.5px` text instead of bulky pills.
 
 ---
 

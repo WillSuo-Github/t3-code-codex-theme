@@ -1,6 +1,6 @@
 /* ==========================================================================
    Codex App Theme & Compact Single-line Sidebar for T3 Code
-   - Palette:  Seamless Fresh Milk-White light (#fcfbf9 unified sidebar + canvas, #f1efe9 cashmere selected pill) & pure Codex dark (#181818 / #121212) with #339cff accent
+   - Palette:  Rex App Porcelain Craft — cool alabaster frame (#f9f9f9) + inset pure white sheet (#ffffff) + specular glass capsule (#fbfbfc) in light; obsidian frame (#121214) + inset slate sheet (#19191b) in dark
    - User msg: Soft blush-pink bubble (#fceaf2 / #3d1f2b / #e7d7de code pill)
    - Sections: Sticky Working -> Pinned -> Needs Attention -> Drafts -> Threads -> Snoozed -> Settled
    - Rows:     Apple Sequoia / Linear tactile craft: airy borderless rows with whisper-light hover + subtle frosted Working rows
@@ -59,7 +59,60 @@ pre code,
   font-family: "Maple Mono NF CN", "JetBrains Maple Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
 }
 
-/* 0.5 User Message Bubble — Exact Soft Blush Pink */
+/* 0.2 Rex App Sculpted Porcelain Inset Window Architecture
+   Outer #f9f9f9 frame + borderless sidebar wrapping a floating rounded #ffffff workspace sheet */
+[data-slot="sidebar-wrapper"] {
+  background: var(--sidebar) !important;
+}
+[data-slot="sidebar"] [data-slot="sidebar-container"],
+[data-slot="sidebar"] [data-slot="sidebar-inner"] {
+  border-right-color: transparent !important;
+  box-shadow: none !important;
+}
+main[data-slot="sidebar-inset"] {
+  margin: 8px 8px 8px 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(0, 0, 0, 0.075) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.028), 0 6px 18px -8px rgba(0, 0, 0, 0.04) !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+}
+.dark main[data-slot="sidebar-inset"] {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.52) !important;
+  background: #19191b !important;
+}
+[data-slot="sidebar-wrapper"][data-sidebar-state="collapsed"] main[data-slot="sidebar-inset"] {
+  margin-left: 8px !important;
+}
+
+/* Soften inner chrome inside the white workspace sheet (Rex airy porcelain discipline) */
+:root:not(.dark) [data-slot="composer-host"] {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 2px 14px -4px rgba(0, 0, 0, 0.065), 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+}
+.dark [data-slot="composer-host"] {
+  background: #1f1f22 !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.45) !important;
+}
+:root:not(.dark) [data-thread-details-card] {
+  background: #f9f9fa !important;
+  border-color: rgba(0, 0, 0, 0.05) !important;
+  box-shadow: none !important;
+  border-radius: 14px !important;
+}
+.dark [data-thread-details-card] {
+  background: #151517 !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: none !important;
+  border-radius: 14px !important;
+}
+
+/* 0.5 User Message Bubble — Soft Airy Blush */
 [data-user-message-bubble] {
   background-color: #341e29 !important;
   color: #fceaf2 !important;
@@ -71,12 +124,12 @@ pre code,
   border-color: transparent !important;
 }
 :root:not(.dark) [data-user-message-bubble] {
-  background-color: #f9e8ef !important;
+  background-color: #faf0f5 !important;
   color: #3d1f2b !important;
   border-color: transparent !important;
 }
 :root:not(.dark) [data-user-message-bubble] code:not(pre code) {
-  background-color: #ead7df !important;
+  background-color: #eedde5 !important;
   color: #3d1f2b !important;
   border-color: transparent !important;
 }
@@ -182,10 +235,12 @@ pre code,
 [data-slot="sidebar"] li[data-thread-item]:not([data-thread-item^="7416ece3-df9e-480e-8213-d94d50567713:" i]) div > span[role="img"][aria-label]:not([data-testid]):not(.text-secondary-label):not(.text-xs):has(> svg.size-3\.5.text-icon-muted)::before {
   content: "" !important;
   display: inline-block !important;
-  width: 15px !important;
-  height: 15px !important;
+  width: 14px !important;
+  height: 14px !important;
   flex-shrink: 0 !important;
   background-color: var(--t3-remote-env-color) !important;
+  opacity: 0.54 !important;
+  transition: opacity 140ms ease !important;
   -webkit-mask-repeat: no-repeat !important;
   mask-repeat: no-repeat !important;
   -webkit-mask-position: center !important;
@@ -194,6 +249,10 @@ pre code,
   mask-size: contain !important;
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 11.4V5.2C5.5 4.26 6.26 3.5 7.2 3.5H16.8C17.74 3.5 18.5 4.26 18.5 5.2V11.4' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='3.4' y='11.2' width='17.2' height='3.3' rx='1.65' fill='none' stroke='black' stroke-width='2.1'/%3E%3Ccircle cx='12' cy='18.1' r='1.15' fill='black'/%3E%3Ccircle cx='4.4' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='8.2' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='12' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='15.8' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='19.6' cy='21.4' r='1.15' fill='black'/%3E%3C/svg%3E") !important;
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 11.4V5.2C5.5 4.26 6.26 3.5 7.2 3.5H16.8C17.74 3.5 18.5 4.26 18.5 5.2V11.4' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='3.4' y='11.2' width='17.2' height='3.3' rx='1.65' fill='none' stroke='black' stroke-width='2.1'/%3E%3Ccircle cx='12' cy='18.1' r='1.15' fill='black'/%3E%3Ccircle cx='4.4' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='8.2' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='12' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='15.8' cy='21.4' r='1.15' fill='black'/%3E%3Ccircle cx='19.6' cy='21.4' r='1.15' fill='black'/%3E%3C/svg%3E") !important;
+}
+[data-slot="sidebar"] li[data-thread-item]:has([data-sidebar-row]:is(:hover, [aria-current="page"])) span.text-secondary-label:has(> svg.size-3\.5.text-icon-muted + span.truncate)::before,
+[data-slot="sidebar"] li[data-thread-item]:has([data-sidebar-row]:is(:hover, [aria-current="page"])) div > span[role="img"][aria-label]:not([data-testid]):not(.text-secondary-label):not(.text-xs):has(> svg.size-3\.5.text-icon-muted)::before {
+  opacity: 0.92 !important;
 }
 
 /* 0.9 Compact 2-Line Path Breadcrumb (remote: env/project/branch; local: project/branch) on Line 2 */
@@ -256,12 +315,12 @@ pre code,
 
 /* 2. Section ordering: Working (sticky) -> Pinned -> Needs Attention -> Drafts -> Threads -> Snoozed -> Settled */
 :root {
-  --sidebar: #121212 !important;
-  --chrome: #121212 !important;
+  --sidebar: #121214 !important;
+  --chrome: #121214 !important;
 }
 :root:not(.dark) {
-  --sidebar: #fcfbf9 !important;
-  --chrome: #fcfbf9 !important;
+  --sidebar: #f9f9f9 !important;
+  --chrome: #f9f9f9 !important;
 }
 [data-slot="sidebar"],
 [data-slot="sidebar-inner"] {
@@ -269,35 +328,35 @@ pre code,
 }
 [data-slot="sidebar"] {
   --t3-work-head: 1.9rem;
-  --t3-work-stride: 2.0625rem;
-  --t3-hover-bg: rgba(255, 255, 255, 0.032);
-  --t3-work-bg: rgba(255, 255, 255, 0.038);
+  --t3-work-stride: 2.125rem;
+  --t3-hover-bg: rgba(255, 255, 255, 0.036);
+  --t3-work-bg: rgba(255, 255, 255, 0.036);
   --t3-work-hover: rgba(255, 255, 255, 0.062);
-  --t3-work-border: rgba(255, 255, 255, 0.06);
+  --t3-work-border: transparent;
   --t3-work-sep: rgba(255, 255, 255, 0.06);
-  --t3-sel-bg: #222224;
-  --t3-sel-hover: #262629;
-  --t3-sel-border: rgba(255, 255, 255, 0.09);
-  --t3-sel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 12px -4px rgba(0, 0, 0, 0.42);
-  --t3-sel-work-bg: #24262b;
-  --t3-sel-work-border: rgba(51, 156, 255, 0.36);
-  --t3-sel-work-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 4px 14px -4px rgba(51, 156, 255, 0.22);
+  --t3-sel-bg: #26262a;
+  --t3-sel-hover: #2a2a2f;
+  --t3-sel-border: rgba(255, 255, 255, 0.12);
+  --t3-sel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 -1px 0 rgba(255, 255, 255, 0.03), 0 3px 10px -1px rgba(0, 0, 0, 0.45);
+  --t3-sel-work-bg: #26282e;
+  --t3-sel-work-border: rgba(51, 156, 255, 0.42);
+  --t3-sel-work-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 3px 12px -3px rgba(51, 156, 255, 0.24);
   --t3-sel-title: #ffffff;
 }
 :root:not(.dark) [data-slot="sidebar"] {
-  --t3-hover-bg: rgba(40, 34, 26, 0.032);
-  --t3-work-bg: rgba(255, 255, 255, 0.88);
-  --t3-work-hover: #ffffff;
-  --t3-work-border: rgba(40, 34, 26, 0.07);
-  --t3-work-sep: rgba(40, 34, 26, 0.065);
-  --t3-sel-bg: #f1efe9;
-  --t3-sel-hover: #eceae3;
-  --t3-sel-border: transparent;
-  --t3-sel-shadow: none;
-  --t3-sel-work-bg: #f1efe9;
-  --t3-sel-work-border: rgba(51, 156, 255, 0.36);
-  --t3-sel-work-shadow: 0 1px 3px rgba(51, 156, 255, 0.08);
-  --t3-sel-title: #1a1815;
+  --t3-hover-bg: rgba(0, 0, 0, 0.032);
+  --t3-work-bg: rgba(0, 0, 0, 0.028);
+  --t3-work-hover: rgba(0, 0, 0, 0.048);
+  --t3-work-border: transparent;
+  --t3-work-sep: rgba(0, 0, 0, 0.06);
+  --t3-sel-bg: #ffffff;
+  --t3-sel-hover: #ffffff;
+  --t3-sel-border: rgba(0, 0, 0, 0.085);
+  --t3-sel-shadow: inset 0 1px 0 #ffffff, 0 2px 8px -1px rgba(0, 0, 0, 0.075), 0 1px 2px rgba(0, 0, 0, 0.045);
+  --t3-sel-work-bg: #ffffff;
+  --t3-sel-work-border: rgba(51, 156, 255, 0.34);
+  --t3-sel-work-shadow: inset 0 1px 0 #ffffff, 0 2px 10px -1px rgba(51, 156, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --t3-sel-title: #111113;
 }
 
 [data-slot="sidebar"] li[data-testid="sidebar-working-header"] {
@@ -321,7 +380,7 @@ pre code,
   z-index: 34 !important;
   content-visibility: visible !important;
   background: var(--sidebar) !important;
-  padding: 1px 2px 2px 2px !important;
+  padding: 1.5px 6px 2.5px 6px !important;
 }
 
 /* Stack up to 8 sticky working/waiting rows cleanly without overlapping (compact 30px single-line rows) */
@@ -373,7 +432,7 @@ pre code,
   align-items: center;
   height: 1.75rem;
   margin-bottom: 2px;
-  padding: 2px 9px 2px 9px;
+  padding: 2px 12px 2px 12px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.025em;
@@ -405,7 +464,7 @@ pre code,
   height: 1.6rem;
   margin-top: 10px;
   margin-bottom: 2px;
-  padding: 2px 9px 2px 9px;
+  padding: 2px 12px 2px 12px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.025em;
@@ -429,7 +488,7 @@ pre code,
   height: 1.6rem;
   margin-top: 12px;
   margin-bottom: 2px;
-  padding: 2px 9px 2px 9px;
+  padding: 2px 12px 2px 12px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.025em;
@@ -463,7 +522,7 @@ pre code,
   height: 1.6rem;
   margin-top: 12px;
   margin-bottom: 2px;
-  padding: 2px 9px 2px 9px;
+  padding: 2px 12px 2px 12px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.025em;
@@ -484,7 +543,7 @@ pre code,
   height: 1.6rem;
   margin-top: 13px;
   margin-bottom: 2px;
-  padding: 2px 9px 2px 9px;
+  padding: 2px 12px 2px 12px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.025em;
@@ -554,18 +613,24 @@ pre code,
 }
 
 /* ==========================================================================
-   3. Compact Single-Line Rhythm (~31px pitch) + Warm Alabaster Porcelain Craft
+   3. Compact Single-Line Rhythm (~32px pitch) + Rex Sculpted Porcelain Capsule
    ========================================================================== */
 [data-slot="sidebar"] li[data-thread-item] {
-  padding: 0.5px 2px !important;
+  padding: 1px 6px !important;
+}
+[data-slot="sidebar"] li[data-thread-item]:has([aria-current="page"]) {
+  position: relative;
+  z-index: 2;
+}
+[data-slot="sidebar"] li[data-testid="sidebar-working-header"] {
+  padding-inline: 10px !important;
 }
 
-/* Tighten single-line card inner height to 28px (+ 2px border = 30px pill, ~31px row pitch) */
+/* Tighten single-line capsule inner height to 28px (+ 2px border = 30px stadium pill, ~32px row pitch) */
 [data-slot="sidebar"] [data-testid="sidebar-row-card"] > div.relative.z-10 {
   height: 1.75rem !important;
   min-height: 1.75rem !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
+  padding: 0 12px !important;
   display: flex !important;
   align-items: center !important;
 }
@@ -573,9 +638,9 @@ pre code,
   width: 100% !important;
 }
 
-/* Base idle row (Pinned / Needs Attention / Threads): clean, borderless, softly brightens on hover */
+/* Base idle row (Pinned / Needs Attention / Threads): clean, borderless, Rex stadium capsule silhouette */
 [data-slot="sidebar"] [data-testid="sidebar-row-card"] {
-  border-radius: 8px !important;
+  border-radius: 9999px !important;
   border: 1px solid transparent !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -587,7 +652,7 @@ pre code,
 
 /* Compact slim rows (Snoozed / Settled) */
 [data-slot="sidebar"] [data-testid="sidebar-row-slim"] {
-  border-radius: 8px !important;
+  border-radius: 9999px !important;
   border: 1px solid transparent !important;
   background: transparent !important;
 }
@@ -595,20 +660,20 @@ pre code,
   background: var(--t3-hover-bg) !important;
 }
 
-/* Refined macOS typography: tight tracking, crisp 13px title, quiet 11px timestamps */
+/* Refined macOS typography: calm unselected ink vs crisp selected hero title */
 [data-slot="sidebar"] [data-testid="sidebar-row-card"] .text-start.text-sm:not(.text-muted-foreground),
 [data-slot="sidebar"] [data-testid="sidebar-draft-row"] .text-start.text-sm:not(.text-muted-foreground) {
   font-size: 13px !important;
   letter-spacing: -0.01em !important;
   font-weight: 400 !important;
-  color: rgba(255, 255, 255, 0.85) !important;
+  color: rgba(255, 255, 255, 0.72) !important;
 }
 :root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"] .text-start.text-sm:not(.text-muted-foreground),
 :root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-draft-row"] .text-start.text-sm:not(.text-muted-foreground) {
   font-size: 13px !important;
   letter-spacing: -0.01em !important;
   font-weight: 400 !important;
-  color: rgba(31, 29, 26, 0.88) !important;
+  color: rgba(29, 29, 31, 0.72) !important;
 }
 [data-slot="sidebar"] [data-testid="sidebar-row-slim"] .text-start.text-sm:not(.text-muted-foreground) {
   font-weight: 400 !important;
@@ -621,17 +686,17 @@ pre code,
 }
 :root:not(.dark) [data-slot="sidebar"] [data-testid="sidebar-row-card"] [class*="sidebar-status-slot"] > span:not(.text-info-foreground):not(.text-success-foreground):not(.text-indigo-600):not(.text-warning-foreground):not(.text-guest-foreground):not(.text-error-foreground):not(:has(svg.lucide-circle-dot-dashed)) {
   font-size: 11px !important;
-  color: rgba(31, 29, 26, 0.42) !important;
+  color: rgba(29, 29, 31, 0.42) !important;
 }
 
 /* ==========================================================================
    4. Tactile Row States (Frosted Working / Draft / Status Pills / Porcelain Selected)
    ========================================================================== */
 
-/* WORKING / WAITING — Whisper-translucent frosted glass card (so Selected pure white lifts cleanly above it) */
+/* WORKING / WAITING — Quiet recessed satin pill so Selected remains the single floating hero capsule */
 [data-slot="sidebar"] [data-sidebar-row][data-sidebar-parent="shelf:working"],
 [data-slot="sidebar"] [data-sidebar-row]:has([class*="sidebar-status-slot"] :is(.text-info-foreground, svg.lucide-circle-dot-dashed)) {
-  border-radius: 8px !important;
+  border-radius: 9999px !important;
   background: var(--t3-work-bg) !important;
   border: 1px solid var(--t3-work-border) !important;
   box-shadow: none !important;
@@ -670,76 +735,99 @@ pre code,
   border: 1px dashed rgba(0, 0, 0, 0.13) !important;
 }
 
-/* STATUS PILL BADGES (Done / Input / Approval / Failed / Request)
-   Cards keep the clean neutral Codex surface so Selected state stays unmistakable */
-[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-success-foreground {
-  color: #339cff !important;
-  background: color-mix(in oklab, #339cff 14%, transparent) !important;
-  border-radius: 9999px !important;
-  padding: 0 7px !important;
-  height: 18px !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
+/* STATUS INDICATORS (Done / Input / Approval / Failed / Request)
+   Rex / Linear precision jewel dot (6px + whisper halo) + refined 11.5px label — no chunky Bootstrap pills */
+[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] :is(.text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-error-foreground, .text-guest-foreground) {
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 0 2px 0 0 !important;
+  height: auto !important;
+  gap: 6px !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.005em !important;
   line-height: 1 !important;
 }
-:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-success-foreground {
-  color: #0169cc !important;
-  background: color-mix(in oklab, #339cff 14%, #ffffff) !important;
+[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] :is(.text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-error-foreground, .text-guest-foreground) > svg {
+  display: none !important;
+}
+[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] :is(.text-success-foreground, .text-indigo-600, .text-warning-foreground, .text-error-foreground, .text-guest-foreground)::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 9999px !important;
+  flex-shrink: 0 !important;
 }
 
+/* Done — Codex #339cff jewel dot + calm blue label */
+[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-success-foreground {
+  color: #5cb2ff !important;
+}
+[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-success-foreground::before {
+  background: #339cff !important;
+  box-shadow: 0 0 0 2.5px rgba(51, 156, 255, 0.20) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-success-foreground {
+  color: #0b6bcb !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-success-foreground::before {
+  background: #228be6 !important;
+  box-shadow: 0 0 0 2.5px rgba(34, 139, 230, 0.15) !important;
+}
+
+/* Input — Soft iris jewel dot */
 [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-indigo-600 {
   color: #a5b4fc !important;
-  background: color-mix(in oklab, #818cf8 16%, transparent) !important;
-  border-radius: 9999px !important;
-  padding: 0 7px !important;
-  height: 18px !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  line-height: 1 !important;
+}
+[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-indigo-600::before {
+  background: #818cf8 !important;
+  box-shadow: 0 0 0 2.5px rgba(129, 140, 248, 0.20) !important;
 }
 :root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-indigo-600 {
   color: #4f46e5 !important;
-  background: color-mix(in oklab, #6366f1 13%, #ffffff) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-indigo-600::before {
+  background: #6366f1 !important;
+  box-shadow: 0 0 0 2.5px rgba(99, 102, 241, 0.15) !important;
 }
 
+/* Approval / Limited / Woke — Warm amber jewel dot */
 [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-warning-foreground {
   color: #fbbf24 !important;
-  background: color-mix(in oklab, #f59e0b 15%, transparent) !important;
-  border-radius: 9999px !important;
-  padding: 0 7px !important;
-  height: 18px !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  line-height: 1 !important;
+}
+[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-warning-foreground::before {
+  background: #f59e0b !important;
+  box-shadow: 0 0 0 2.5px rgba(245, 158, 11, 0.20) !important;
 }
 :root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-warning-foreground {
   color: #b45309 !important;
-  background: color-mix(in oklab, #f59e0b 15%, #ffffff) !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-warning-foreground::before {
+  background: #e5900a !important;
+  box-shadow: 0 0 0 2.5px rgba(229, 144, 10, 0.16) !important;
 }
 
+/* Failed — Crisp coral-red jewel dot */
 [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-error-foreground {
   color: #f87171 !important;
-  background: color-mix(in oklab, #ef4444 15%, transparent) !important;
-  border-radius: 9999px !important;
-  padding: 0 7px !important;
-  height: 18px !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  line-height: 1 !important;
+}
+[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-error-foreground::before {
+  background: #ef4444 !important;
+  box-shadow: 0 0 0 2.5px rgba(239, 68, 68, 0.20) !important;
 }
 :root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-error-foreground {
-  color: #dc2626 !important;
-  background: color-mix(in oklab, #ef4444 13%, #ffffff) !important;
+  color: #cf2a27 !important;
+}
+:root:not(.dark) [data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-error-foreground::before {
+  background: #e03e3a !important;
+  box-shadow: 0 0 0 2.5px rgba(224, 62, 58, 0.15) !important;
 }
 
-[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-guest-foreground {
-  border-radius: 9999px !important;
-  padding: 0 7px !important;
-  height: 18px !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  line-height: 1 !important;
-  background: color-mix(in oklab, currentColor 14%, transparent) !important;
+/* Request — Matching precision dot */
+[data-slot="sidebar"] [data-thread-item] [class*="sidebar-status-slot"] .text-guest-foreground::before {
+  background: currentColor !important;
+  box-shadow: 0 0 0 2.5px color-mix(in oklab, currentColor 16%, transparent) !important;
 }
 
 /* SELECTED / ACTIVE — Lifted Porcelain White Tile (#ffffff + layered soft shadow in light; elevated specular tile in dark) */
